@@ -1,0 +1,21 @@
+%% Component diagram of the static site
+flowchart LR
+  subgraph Browser
+    HTML["index.html / 404.html\n(semantic structure, data-section, data-i18n keys)"]
+    CSS["css/style.css\n(layout, themes, responsive, reduced-motion)"]
+    I18N["js/i18n.js\n(dictionaries kk/ru/en + setLanguage)"]
+    APP["js/main.js\n(menu, scroll reveal, contact form validation)"]
+    IMG["img/*.svg\n(own avatar + icons)"]
+    LS[("localStorage: lang")]
+  end
+  subgraph InfinityFree["InfinityFree hosting (HTTPS)"]
+    HT["htdocs/ + .htaccess\n(HTTPS redirect, 404, headers)"]
+  end
+  HT --> HTML
+  HTML --> CSS
+  HTML --> I18N
+  HTML --> APP
+  HTML --> IMG
+  APP --> I18N
+  I18N --> LS
+  APP -- "mailto: link (no server storage)" --> Mail["Visitor's e-mail client"]

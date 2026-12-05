@@ -1,0 +1,16 @@
+%% Sequence: visitor switches language
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser (index.html)
+  participant I as i18n.js
+  participant D as I18N dictionaries (kk/ru/en)
+  participant LS as localStorage
+  V->>B: click button data-testid="lang-kk"
+  B->>I: setLanguage("kk")
+  I->>D: look up dictionary "kk"
+  D-->>I: key → text map
+  I->>B: replace text of every [data-i18n] element
+  I->>B: set <html lang="kk">, <title>, meta description
+  I->>LS: save "lang" = "kk"
+  I->>B: update ?lang=kk in URL (history.replaceState)
+  B-->>V: page shown in Kazakh, focus stays on button
