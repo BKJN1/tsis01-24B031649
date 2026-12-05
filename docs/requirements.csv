@@ -1,1 +1,44 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,"Home page shows an introduction: name, KBTU Information Systems student, one-line summary of the backend role and an avatar with alt text",high,1
+FR-02,FR,,"Language buttons lang-kk, lang-ru and lang-en are on every main page; the mobile menu button is marked data-testid=menu",high,1
+FR-03,FR,,"Switching language translates all visible text, the title, meta description, alt texts and aria-labels and sets <html lang> to kk, ru or en",high,1
+FR-04,FR,,"The chosen language is saved in localStorage and restored on the next visit; the first visit uses ?lang= or the browser language",medium,2
+FR-05,FR,,"Education section lists KBTU (BSc Information Systems, 2024-2028 expected) and the previous school BIL, Kokshetau",high,1
+FR-06,FR,,"Subjects section lists the Fall 2026 courses with a one-line description each and no grades",high,1
+FR-07,FR,,"Activities section shows the Versola role, 1st place at Nomad Hackathon and hobbies (gym, hackathons, open source)",high,1
+FR-08,FR,,"Projects section has cards for Versola, versola-cli, OquCRM and Lovers Gym; external links use HTTPS and rel=noopener noreferrer; Lovers Gym has no link",high,1
+FR-09,FR,,"Plans section shows short-term and long-term study and career plans",medium,1
+FR-10,FR,,"Contact section has GitHub, LinkedIn and e-mail links plus a contact form that validates input and opens the visitor's e-mail client (mailto)",high,2
+FR-11,FR,,"Privacy section explains what is stored (only the language choice in the browser), that there are no cookies or trackers, and what personal data is left out",high,1
+FR-12,FR,,"Navigation (header links on desktop, menu on mobile) reaches every section; unknown URLs show a translated 404 page",medium,2
+NFR-01,NFR,,"Responsiveness: layout works from 320 px to 1440 px with no horizontal scrolling at 375 px",high,1
+NFR-02,NFR,,"Usability: the language switcher is visible without scrolling on every page and the active language is marked with aria-pressed=true",high,1
+NFR-03,NFR,,"Accessibility: semantic landmarks, one h1, alt text on every image, visible keyboard focus, skip link, text contrast at least 4.5:1, reduced-motion support",high,1
+NFR-04,NFR,,"Privacy: no phone number, home address, grades, GPA, documents or private photos in the site or the repository history; no third-party trackers",high,1
+NFR-05,NFR,,"Security: HTTPS only, no http:// assets, no secrets in the repository, Content-Security-Policy and safe external links",high,2
+NFR-06,NFR,,"Performance: total page weight under 200 KB, no external fonts or libraries, no render-blocking third-party requests",medium,2
+NFR-07,NFR,,"Maintainability: all texts in one i18n dictionary with identical keys in kk, ru and en; a check script reports missing keys",medium,1
+NFR-08,NFR,,"Compatibility: current Chrome, Firefox, Edge and mobile browsers; UTF-8 and viewport meta on every page",medium,2
+US-01,US,FR-03,"As a teacher I want to switch the site language so that I can check full kk, ru and en support",high,1
+US-02,US,FR-04,"As a returning visitor I want my language to be remembered so that I do not choose it again",medium,2
+US-03,US,FR-02,"As a mobile visitor I want a usable menu and layout at 375 px so that I can read everything on my phone",high,1
+US-04,US,FR-05,"As a recruiter I want to see education and experience quickly so that I can judge if the profile fits",high,1
+US-05,US,FR-08,"As a developer I want to open the public project repositories safely so that I can review the code",high,1
+US-06,US,FR-06,"As a visitor I want to see the courses taken so that I understand the learning path",medium,1
+US-07,US,FR-10,"As a visitor I want to contact the author and read a privacy note so that I can reach him and know my data is not tracked",high,2
+US-08,US,FR-02,"As a teacher I want correct markup so that the automated checks pass",high,1
+AC-01,AC,US-01,"Given the home page in English, When I click lang-kk, Then all section text is in Kazakh and <html lang> is kk",high,1
+AC-02,AC,US-01,"Given any language, When I click lang-ru, Then the title, meta description and image alt texts are in Russian and <html lang> is ru",high,1
+AC-03,AC,US-02,"Given I chose Russian, When I reload the page, Then it opens in Russian with <html lang> ru",medium,2
+AC-04,AC,US-02,"Given no saved choice and a link with ?lang=kk, When I open it, Then the page opens in Kazakh",medium,2
+AC-05,AC,US-03,"Given a 375 px wide screen, When the page loads, Then there is no horizontal scrolling",high,1
+AC-06,AC,US-03,"Given a 375 px wide screen, When I tap menu, Then the section links appear and the language buttons stay usable",high,1
+AC-07,AC,US-04,"Given the home page on desktop, When it loads, Then the intro shows the name, KBTU Information Systems and the backend role without scrolling",high,1
+AC-08,AC,US-04,"Given the education section, When I read it, Then I see KBTU BSc Information Systems 2024-2028 and BIL Kokshetau and no grades",high,1
+AC-09,AC,US-05,"Given the projects section, When I click Versola, versola-cli or OquCRM, Then an HTTPS page opens in a new tab with rel=noopener noreferrer",high,1
+AC-10,AC,US-05,"Given the Lovers Gym card, When I look at it, Then it says the repository is private and has no link",medium,1
+AC-11,AC,US-06,"Given the subjects section in any language, When I read it, Then all Fall 2026 courses are listed with translated names and no grades",medium,1
+AC-12,AC,US-07,"Given the contact section, When I click GitHub, LinkedIn or e-mail, Then the right profile or mail client opens and no phone number or address is shown anywhere",high,2
+AC-13,AC,US-07,"Given the privacy section, When I read it, Then it says there are no cookies or trackers and only the language choice is stored locally",high,1
+AC-14,AC,US-08,"Given the page source, When it is inspected, Then it has the 8 data-section blocks, the 3 lang buttons, utf-8 and viewport meta, a meaningful title, alt on every img and no http:// URLs",high,1
+AC-15,AC,US-07,"Given the contact form, When I submit it with an empty name or an invalid e-mail, Then a validation message appears in the current language and nothing is sent",high,2
