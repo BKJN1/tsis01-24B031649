@@ -39,13 +39,13 @@ Keep it concise and realistic for a one-day build by one student.
 
 ## Complete response
 
-# TSIS #01: Personal Website Plan (Bekezhan Argin)
+### TSIS #01: Personal Website Plan (Bekezhan Argin)
 
 **Assumed architecture (needs your OK):** one static `index.html` with all 8 `data-section` blocks, one CSS file, and one small JS file. The JS holds a kk/ru/en dictionary and changes `<html lang>` when you switch language. Optional extra pages (for example `projects.html`) reuse the same header and switcher. There is no backend, no login and no build step. The files are uploaded to InfinityFree `htdocs`, and the same files are in a public GitHub repo.
 
 ---
 
-## 1. Target audience
+#### 1. Target audience
 
 | # | Group | Goals |
 |---|-------|-------|
@@ -53,7 +53,7 @@ Keep it concise and realistic for a one-day build by one student.
 | A2 | **Recruiters / tech leads** (internships, backend roles) | Understand the profile within 30 seconds: KBTU IS, Versola backend work, versola-cli, hackathon win. Then go to GitHub or LinkedIn. |
 | A3 | **Classmates, hackathon teammates, open-source contributors** | Find projects and stack, then contact you through GitHub or e-mail. Russian or Kazakh speakers may prefer their own language. |
 
-## 2. Scope, constraints, risks, exclusions
+#### 2. Scope, constraints, risks, exclusions
 
 **In scope:** the intro and language selector; Education (KBTU BSc IS 2024–2028 expected, BIL Kokshetau); Subjects (8 Fall 2026 courses); Activities (gym, hackathons, open source, 1st place Nomad Hackathon); Projects (Versola, versola-cli, OquCRM, and Lovers Gym without a link); Plans; Contact (GitHub, LinkedIn, e-mail); Privacy statement; full kk/ru/en text; responsive layout; deployment to InfinityFree plus GitHub.
 
@@ -80,9 +80,9 @@ Keep it concise and realistic for a one-day build by one student.
 | Claims that are inflated or can't be checked | Link only to public repos or PR lists. Keep the numbers (200+ PRs, 9 fixes) accurate as of the build date. |
 | Time overrun | Two-iteration backlog: iteration 1 alone meets the brief. |
 
-## 3. Requirements
+#### 3. Requirements
 
-### Functional
+##### Functional
 - **FR-01** The home page shows an intro: name, "IS student at KBTU", a one-line summary of the backend/open-source role, and a profile image with alt text or no image (`data-section="intro"`).
 - **FR-02** A language switcher with buttons `data-testid="lang-kk"`, `"lang-ru"` and `"lang-en"` is on every main page. On mobile, if the switcher sits inside a menu, the menu button has `data-testid="menu"`.
 - **FR-03** Switching language translates all visible text, the `<title>`, alt texts and aria-labels, and sets `document.documentElement.lang` to `kk`, `ru` or `en`.
@@ -96,7 +96,7 @@ Keep it concise and realistic for a one-day build by one student.
 - **FR-11** The Privacy section (`privacy`) says: no cookies or tracking, the language choice is stored only in your browser, and which personal data is intentionally left out.
 - **FR-12** Navigation (header anchors or a mobile menu) reaches every section.
 
-### Non-functional
+##### Non-functional
 - **NFR-01 Responsiveness:** works from 375 px to 1440 px with no horizontal scroll at 375 px (`scrollWidth <= clientWidth`). A mobile menu appears below about 768 px.
 - **NFR-02 Usability:** the language switcher is visible without scrolling on desktop and one tap away on mobile. The active language is highlighted (`aria-pressed="true"`).
 - **NFR-03 Accessibility:** semantic landmarks (`header`, `nav`, `main`, `section`, `footer`), one `h1`, alt text on every image, visible keyboard focus, text contrast of at least 4.5:1, and the menu button has `aria-expanded`. Target: Lighthouse Accessibility ≥ 90.
@@ -106,7 +106,7 @@ Keep it concise and realistic for a one-day build by one student.
 - **NFR-07 Maintainability:** all texts live in one `i18n` object (or `i18n/{kk,ru,en}.json`) with identical keys. A README explains structure, how to add a string, and how to deploy. Commit messages are clear.
 - **NFR-08 Compatibility:** latest Chrome, Firefox and Safari plus mobile Chrome and Safari. `<meta charset="utf-8">` and a viewport meta tag on every page.
 
-## 4. User stories and acceptance criteria
+#### 4. User stories and acceptance criteria
 
 **US-01** As a grader, I want to switch the site language so that I can check full kk/ru/en support. *(FR-02, FR-03)*
 - AC-01: Given the home page in en, when I click `lang-kk`, then all section text is in Kazakh and `<html lang="kk">`.
@@ -138,9 +138,9 @@ Keep it concise and realistic for a one-day build by one student.
 **US-08** As a grader, I want correct markup so that automated checks pass. *(FR-02, NFR-03, NFR-08)*
 - AC-14: Given the page source, when I inspect it, then there are 8 `data-section` blocks with the exact names, all 3 `data-testid` language buttons, charset utf-8, a viewport meta tag, a meaningful title, alt text on every `<img>`, and no `http://` URLs.
 
-## 5. Prioritized backlog
+#### 5. Prioritized backlog
 
-### Iteration 1: "Meets the brief" (about 5–6 h, must-have)
+##### Iteration 1: "Meets the brief" (about 5–6 h, must-have)
 1. Set up InfinityFree (account, subdomain, request SSL) and create a public GitHub repo. *Start first because SSL issuance may take time.*
 2. HTML skeleton: meta tags, landmarks, 8 `data-section` blocks, header with language buttons and the `menu` button. (FR-01, FR-05–FR-12)
 3. English content for all sections. (FR-05–FR-11)
@@ -150,7 +150,7 @@ Keep it concise and realistic for a one-day build by one student.
 7. Privacy pass: remove photo metadata, check the noreply commit e-mail, search for `http://`. (NFR-04, NFR-05)
 8. Deploy over FTP or the file manager, then check the live HTTPS site: AC-01 to AC-14 on desktop and phone.
 
-### Iteration 2: "Polish" (about 2–3 h, should/could)
+##### Iteration 2: "Polish" (about 2–3 h, should/could)
 1. Accessibility and performance: focus styles, contrast, `aria-pressed`/`aria-expanded`, WebP images, Lighthouse ≥ 90. (NFR-03, NFR-06)
 2. Browser-language detection on first visit. (FR-04, AC-04)
 3. One-line "what I built" notes for each course, and project cards with stack tags. (FR-06, FR-08)

@@ -40,7 +40,7 @@ reviews referenced in `ai/`). Commit hashes show the state at each gate.
 
 ## 04 Quality
 
-- When: 2026-12-06, after automated and manual tests and the agentic review.
+- When: 2026-12-06, after the automated checks, my own browser tests (run with Claude Code in the browser pane) and the agentic review. Testing with another person: see `04_testing.md`.
 - Presented: `docs/tests.csv`, traceability AC → test, defects and fixes
   (`docs/04_testing.md`), agentic review table (`docs/05_ai_review.md`).
 - Feedback and changes: listed in `docs/04_testing.md` (defects D-xx) and

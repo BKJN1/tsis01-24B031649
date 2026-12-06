@@ -25,11 +25,11 @@ Task:
 
 ## Complete response
 
-## Result
+#### Result
 
 I wrote `C:\Users\RBk\Desktop\BekeJan\IT_PROJECTS\tsis01-24B031649\tools\check-site.mjs` and ran it. It **exits with code 1: 3 of 27 checks fail.** Two fail on the missing alt text of the small decorative logo image, one on the word "GPA" in the privacy note. All of the browser checks passed except the unknown-URL 404 check, which can't pass on the python test server. Nothing in `src/` was changed and git was not run.
 
-### 1. Script: `tools/check-site.mjs` (full content)
+##### 1. Script: `tools/check-site.mjs` (full content)
 
 ```js
 #!/usr/bin/env node
@@ -233,7 +233,7 @@ How it works:
 - **Extra check:** it also fails on empty translations.
 - **Phone pattern:** I tested it against `+7 701 123 45 67`, `87011234567`, `8-701-123-45-67` and `+77011234567` (all caught), and against `2024 – 2028` and `128 128` (not caught).
 
-### 2. Output (`node tools/check-site.mjs`, Node v24.13.1, exit code 1)
+##### 2. Output (`node tools/check-site.mjs`, Node v24.13.1, exit code 1)
 
 ```
 PASS 404.html: <meta charset="utf-8">
@@ -267,7 +267,7 @@ PASS size: total src 85.6 KB < 200 KB (9 files)
 3 CHECK(S) FAILED
 ```
 
-### 3. UI checks (browser pane, http://localhost:8811/)
+##### 3. UI checks (browser pane, http://localhost:8811/)
 
 | Check | Expected | Actual | Result |
 |---|---|---|---|
@@ -285,7 +285,7 @@ PASS size: total src 85.6 KB < 200 KB (9 files)
 
 I reset the viewport to the desktop preset afterwards. The tab is left on `http://localhost:8811/?lang=kk`, and localStorage `lang` is now kk.
 
-### 4. Defects and suggested fixes (none fixed)
+##### 4. Defects and suggested fixes (none fixed)
 
 1. **Logo image has empty alt** (check fails in `index.html` line 20 and in `404.html`). `<img class="brand-mark" src="…avatar.svg" alt="">` sits inside the home link, next to the visible name.
    - Empty alt is correct for a decorative image under WCAG, and the link already has an aria-label. But it breaks the project's own rule in AC-14 / NFR-03: "alt on every img".
@@ -310,7 +310,7 @@ I reset the viewport to the desktop preset afterwards. The tab is left on `http:
   rule because the course brief says "Every image has alt text".
 - The "GPA" failure is a false positive for privacy (it is the list of omitted data), but the
   word is not needed, so rewording is cheaper than weakening the check.
-- I added one defect myself: scroll-reveal hides content from non-scrolling checkers (D-03),
+- I added two defects myself: scroll-reveal hides content from non-scrolling checkers (D-03),
   and the privacy text about cookies (D-05).
 
 ## Changes made

@@ -1,5 +1,5 @@
 URL: INFINITYFREE_URL
-Commit: v1.0 (V10_SHA)
+Commit: v1.0
 Test credentials: not required (the site has no login)
 Known limitations:
 - Translation happens in the browser: without JavaScript the page is shown in English only.

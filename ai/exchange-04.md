@@ -36,7 +36,7 @@ One change differs from your brief. I set the D-03 safety timeout to **1.0 s**, 
 
 Repo: `C:\Users\RBk\Desktop\BekeJan\IT_PROJECTS\tsis01-24B031649`. The kk/ru/en dictionaries still have identical keys (116 each; one added).
 
-### D-01: header logo had an empty alt
+##### D-01: header logo had an empty alt
 **Root cause:** The `<img class="brand-mark">` in `src/index.html:20` and `src/404.html:21` had `alt=""`, which breaks AC-14. The parent link has `aria-label="Bekezhan Argin — home"`, so screen readers announce the link by that label alone and do not read the image alt. That means a short alt cannot cause the name to be read twice.
 
 **Change:**
@@ -51,7 +51,7 @@ Repo: `C:\Users\RBk\Desktop\BekeJan\IT_PROJECTS\tsis01-24B031649`. The kk/ru/en 
 - In the accessibility tree the link name is only "Bekezhan Argin — басты бет".
 - The header looks the same as before.
 
-### D-02: "GPA" in the privacy text
+##### D-02: "GPA" in the privacy text
 **Root cause:** The literal word "GPA" was in the privacy.p4 HTML fallback and in all three dictionaries.
 
 **Change:**
@@ -61,7 +61,7 @@ Repo: `C:\Users\RBk\Desktop\BekeJan\IT_PROJECTS\tsis01-24B031649`. The kk/ru/en 
 
 **Verification:** `grep GPA src` finds nothing, and the check reports `PASS privacy: no "GPA"`.
 
-### D-03: scroll-reveal hid content until scrolled
+##### D-03: scroll-reveal hid content until scrolled
 **Root cause:** Every `.reveal` element was hidden (`opacity: 0`) and only an IntersectionObserver revealed it. A screenshot, a printout or a checker that never scrolls saw empty space.
 
 Fixing it turned up a second problem. The hide transition sat on the hidden state, so anything already drawn would fade out when hiding started. Checking positions on load forces a layout, which made this visible: in my first browser test the elements went from opacity 1 to 0 after load.
@@ -88,7 +88,7 @@ Fixing it turned up a second problem. The hide transition sat on the hidden stat
 - On the real page, `scrollTo(bottom)` reached 5639 of 5639 with no `.reveal` below opacity 1 and all 8 sections at 1.
 - On this page the hero has no `.reveal` elements, so on these viewports the 33 animated elements all start below the fold.
 
-### D-04: a shared ?lang= link overwrote the saved language
+##### D-04: a shared ?lang= link overwrote the saved language
 **Root cause:** `init()` called `setLanguage(lang, { persist: explicit })`, where `explicit = isSupported(q) || isSupported(stored)`. Any valid `?lang=` therefore wrote to localStorage and replaced a returning visitor's choice.
 
 **Change** (`src/js/i18n.js`):
@@ -106,7 +106,7 @@ Fixing it turned up a second problem. The hide transition sat on the hidden stat
 - Clicking EN saved `en`, and clicking RU saved `ru`.
 - I left localStorage at `ru` and reset the viewport to desktop.
 
-### D-05: privacy statement said the site uses no cookies
+##### D-05: privacy statement said the site uses no cookies
 **Root cause:** The privacy.p1 wording was absolute ("uses no cookies"). It did not allow for the host's own security cookie.
 
 **Change:** the p1 HTML fallback in `src/index.html` and en/ru/kk privacy.p1 in `src/js/i18n.js`.
@@ -122,7 +122,7 @@ Fixing it turned up a second problem. The hide transition sat on the hidden stat
 
 **Verification:** The new kk text shows on the page. I did not check whether InfinityFree actually sets such a cookie; the wording follows your brief.
 
-### Full check output
+##### Full check output
 ```
 PASS 404.html: <meta charset="utf-8">
 PASS 404.html: viewport meta

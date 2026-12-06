@@ -6,7 +6,7 @@ FR-04,FR,,"The chosen language is saved in localStorage and restored on the next
 FR-05,FR,,"Education section lists KBTU (BSc Information Systems, 2024-2028 expected) and the previous school BIL, Kokshetau",high,1
 FR-06,FR,,"Subjects section lists the Fall 2026 courses with a one-line description each and no grades",high,1
 FR-07,FR,,"Activities section shows the Versola role, 1st place at Nomad Hackathon and hobbies (gym, hackathons, open source)",high,1
-FR-08,FR,,"Projects section has cards for Versola, versola-cli, OquCRM and Lovers Gym; external links use HTTPS and rel=noopener noreferrer; Lovers Gym has no link",high,1
+FR-08,FR,,"Projects section has cards for Versola, versola-cli, OquCRM and Lovers Gym; external links use HTTPS and rel=noopener noreferrer",high,1
 FR-09,FR,,"Plans section shows short-term and long-term study and career plans",medium,1
 FR-10,FR,,"Contact section has GitHub, LinkedIn and e-mail links plus a contact form that validates input and opens the visitor's e-mail client (mailto)",high,2
 FR-11,FR,,"Privacy section explains what is stored (only the language choice in the browser), that there are no cookies or trackers, and what personal data is left out",high,1
@@ -36,7 +36,7 @@ AC-06,AC,US-03,"Given a 375 px wide screen, When I tap menu, Then the section li
 AC-07,AC,US-04,"Given the home page on desktop, When it loads, Then the intro shows the name, KBTU Information Systems and the backend role without scrolling",high,1
 AC-08,AC,US-04,"Given the education section, When I read it, Then I see KBTU BSc Information Systems 2024-2028 and BIL Kokshetau and no grades",high,1
 AC-09,AC,US-05,"Given the projects section, When I click Versola, versola-cli or OquCRM, Then an HTTPS page opens in a new tab with rel=noopener noreferrer",high,1
-AC-10,AC,US-05,"Given the Lovers Gym card, When I look at it, Then it says the repository is private and has no link",medium,1
+AC-10,AC,US-05,"Given the Lovers Gym card, When I click its link, Then the public repository opens over HTTPS in a new tab",medium,2
 AC-11,AC,US-06,"Given the subjects section in any language, When I read it, Then all Fall 2026 courses are listed with translated names and no grades",medium,1
 AC-12,AC,US-07,"Given the contact section, When I click GitHub, LinkedIn or e-mail, Then the right profile or mail client opens and no phone number or address is shown anywhere",high,2
 AC-13,AC,US-07,"Given the privacy section, When I read it, Then it says there are no cookies or trackers and only the language choice is stored locally",high,1

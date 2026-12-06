@@ -16,8 +16,7 @@ Main: INFINITYFREE_URL
 
 ## Release tag
 
-`v1.0` – the full 40-character SHA of `git rev-parse v1.0` is written in the submission form
-and in `submission/04_Demo.txt`. Only this commit is graded.
+`v1.0` – the full 40-character SHA of `git rev-parse v1.0` is written in the submission form. Only this commit is graded.
 
 ## Launch date
 

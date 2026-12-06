@@ -51,7 +51,6 @@ repository with documentation and evidence.
 - No phone number, home address, student ID on the site, GPA or grades, IELTS score,
   documents, certificates, private photos or photos of other people.
 - No login, database, CMS, comments, analytics or cookies.
-- No link to the private Lovers Gym repository.
 
 ## Backlog and iterations
 

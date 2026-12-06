@@ -89,6 +89,9 @@ def main() -> None:
     count = {t: sum(1 for r in req if r["type"] == t) for t in ("FR", "NFR", "US", "AC")}
     passed = sum(1 for t in tests if t["result"] == "PASS")
     commits = git("rev-list", "--count", "HEAD")
+    run = subprocess.run(["node", "tools/check-site.mjs"], cwd=ROOT, capture_output=True, text=True).stdout
+    checks = sum(1 for l in run.splitlines() if l.startswith(("PASS", "FAIL")))
+    exchanges = len(list((ROOT / "ai").glob("exchange-*.md")))
 
     prs = Presentation()
     prs.slide_width, prs.slide_height = W, H
@@ -143,7 +146,7 @@ def main() -> None:
     s = base(prs, "Testing and quality", "Every acceptance criterion traced to a test")
     bullets(s, [
         f"{len(tests)} tests in docs/tests.csv, {passed} PASS; every AC-xx covered at least once",
-        "tools/check-site.mjs – 27 automated checks (markers, i18n keys, alt, http://, privacy patterns, size); runs in CI",
+        f"tools/check-site.mjs – {checks} automated checks (markers, i18n keys, alt, http://, privacy patterns, size); runs in CI",
         "Browser tests at 1366 px and 375 px: language switching, menu, form validation, no horizontal scroll",
         "Defects found and fixed: empty logo alt, \"GPA\" in privacy text, scroll-reveal hiding content, ?lang overwriting saved choice, cookie wording",
         "Security: HTTPS redirect, CSP 'self', nosniff, frame-ancestors none, no secrets in the repository",
@@ -152,9 +155,9 @@ def main() -> None:
     # 6 AI workflow
     s = base(prs, "AI workflow", "Claude Code as pair programmer – and as reviewer")
     bullets(s, [
-        "6 recorded exchanges: planning, implementation, testing, debugging, refactoring, review (ai/exchange-01…06)",
+        f"{exchanges} recorded exchanges: planning, implementation, testing, debugging, refactoring, review (ai/exchange-01…{exchanges:02d})",
         "Context engineering: requirement IDs, repository map, allowed-facts file, constraints in every prompt",
-        "Agentic review: accepted, corrected and rejected suggestions with evidence (docs/05_ai_review.md)",
+        "Two review rounds: agentic code review (13 findings) and a fresh QA pass of the live mirror; accepted / corrected / rejected with evidence (docs/05_ai_review.md)",
         "Rule: the AI may use only facts from docs/evidence/context-facts.md – no invented achievements",
     ])
 
@@ -164,7 +167,7 @@ def main() -> None:
         "Downloading course materials: browser downloads blocked → used the Teams desktop app",
         "Animations vs. automated checks: content hidden until scrolled → redesigned reveal so content is never hidden",
         "Kazakh quality: AI drafts reviewed so Kazakh is real Kazakh, not Russian with Kazakh letters",
-        "Free hosting: InfinityFree security cookie and SSL activation; GitHub Pages used as an HTTPS mirror for early tests",
+        "Free hosting: an InfinityFree account needs the owner's own sign-in, so a GitHub Pages HTTPS mirror (published by CI after the checks pass) was used for early deployed-site tests",
         "Honesty rules: only real tests, real AI exchanges and real checkpoints in the report",
     ])
 

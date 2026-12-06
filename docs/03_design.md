@@ -5,7 +5,7 @@
 - Sitemap: `docs/diagrams/sitemap.mmd` (Mermaid). One main page `index.html` with eight
   anchored blocks in this order – intro, education, subjects, activities, projects, plans,
   contact, privacy – plus `404.html`.
-- Low-fidelity wireframes for desktop (≥ 900 px) and mobile (375 px):
+- Low-fidelity wireframes for desktop (≥ 1024 px) and mobile (375 px):
   `docs/diagrams/wireframes.md`.
 
 ## UML diagrams

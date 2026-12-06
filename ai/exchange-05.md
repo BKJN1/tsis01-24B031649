@@ -29,7 +29,7 @@ Answer with: a table of every change (file, what, why), the list of removed keys
 
 ## Complete response
 
-### Summary
+##### Summary
 The refactor is done. `node tools/check-site.mjs` still prints **ALL CHECKS PASSED** (exit 0), and every browser check passed. Two things came out differently from what the task expected:
 - **Dictionary:** no keys were unused, so none were removed (all 116 keys in kk, ru and en are used).
 - **Headers:** the two copies were already identical apart from paths, so nothing needed fixing.
@@ -38,7 +38,7 @@ The CSS still pointed at every class it styles, so no selectors were removed. Th
 
 I only edited files in `src/`, did not run git and did not touch `tools/check-site.mjs`.
 
-### Changes
+##### Changes
 | File | What | Why |
 |---|---|---|
 | src/js/main.js | Rewrote `initReveal()`: removed `REVEAL_TIMEOUT`, `setTimeout`, `showAll()`, `finish()`, the `beforeprint` listener, the fold measurement, and the `reveal-ready` / `is-visible` classes. Now one IntersectionObserver adds `is-revealing` to an element when it scrolls into view. Elements already on screen at load are left alone (detected from the first observer report for each element, tracked in a WeakSet). Each element is unobserved after it triggers. | Task 2: content is never hidden in advance and there are no timers. |
@@ -53,14 +53,14 @@ I only edited files in `src/`, did not run git and did not touch `tools/check-si
 | src/css/style.css | In the 64em query, `.menu-toggle, html:not(.js) .menu-toggle {display:none}` → `.menu-toggle {display:none}` | `html:not(.js) .menu-toggle` is already `display:none` at every width. |
 | src/index.html, src/404.html | No change | The header blocks are identical apart from paths (`#intro` / `/`, `img/` / `/img/`, `#x` / `/#x`); checked with a path-normalised diff. Skip link is identical too. |
 
-### Removed
+##### Removed
 - **i18n keys:** none. I checked every key against `data-i18n`, `data-i18n-attr`, `<title>`, `tr('…')`, and keys passed as variables (`form.err.*`, `form.ok`, `form.err.summary`). kk/ru/en = 116/116/116, all used.
 - **CSS selectors:** `.reveal-ready .reveal`, `.reveal-ready .reveal.is-visible`, `.reveal-ready .card.reveal.is-visible`, `.reveal-ready .card.reveal.is-visible:hover`, `.reveal-ready .contact-form.reveal.is-visible:hover` (plus their copies in the reduced-motion and print blocks), and the `html:not(.js) .menu-toggle` part of the 64em rule.
 - **CSS variable:** `--accent-soft`.
 - **CSS declaration:** `border-top: 0` on `.notfound`.
 - **JS:** `REVEAL_TIMEOUT`, `showAll()`, `finish()`, the fold-measuring loop and `pending` array, the `setTimeout`, the `beforeprint` listener, the `menu-open` toggle, `window.setLanguage`, `i18n.getLanguage`, `i18n.supported`.
 
-### Kept although they look unused
+##### Kept although they look unused
 - **CSS classes JS adds at runtime:** `.js` (i18n.js), `.is-open`, `.is-error` / `.is-ok` (built as `'is-' + kind` in `setStatus`), `.is-revealing`.
 - **`reveal` class in HTML:** it has no CSS any more, but it is the hook `querySelectorAll('.reveal')` uses.
 - **`hero-text` and `page-404`:** no CSS, but harmless hooks that describe the structure; deleting them is cosmetic.
@@ -69,7 +69,7 @@ I only edited files in `src/`, did not run git and did not touch `tools/check-si
 - **Legacy fallbacks:** `document.createEvent('CustomEvent')` in i18n.js and `mq.addListener` in main.js, for old browsers.
 - **`img, svg` reset:** base reset rule.
 
-### File sizes (bytes)
+##### File sizes (bytes)
 | File | Before | After |
 |---|---|---|
 | src/index.html | 20226 | 20226 |
@@ -79,7 +79,7 @@ I only edited files in `src/`, did not run git and did not touch `tools/check-si
 | src/js/main.js | 7141 | 6292 |
 | Total | 87784 | 86098 (−1686) |
 
-### Check output
+##### Check output
 ```
 PASS 404.html: <meta charset="utf-8">
 PASS 404.html: viewport meta
@@ -112,7 +112,7 @@ PASS size: total src 86.5 KB < 200 KB (9 files)
 ALL CHECKS PASSED
 ```
 
-### Browser results (http://localhost:8811/)
+##### Browser results (http://localhost:8811/)
 I first confirmed the server sends the new main.js and style.css: `reveal-up` is present and `reveal-ready` is gone.
 - **Visible on load, no scrolling:**
   - At 676×771, 54 ms after navigation: all 8 `[data-section]` blocks at opacity 1, all 33 `.reveal` at 1, scrollY 0.

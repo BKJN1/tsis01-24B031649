@@ -41,7 +41,7 @@ Code review of tsis01-24B031649. I changed no files and ran no git commands that
 
 Testing in the browser pane changed its saved `localStorage` language, but I set it back to ru, which is what it was before. I cleared the form and reset the viewport to desktop.
 
-### Findings
+##### Findings
 
 **R-01 — medium (privacy / security) — src/index.html:280 (the `<form>` has no action or method), src/js/main.js:143**
 - **Problem:** The form only works safely with JavaScript. If main.js fails to load or is blocked, the browser does a normal GET submit to the page itself. The name, e-mail and message then go into the query string, so they end up in the host's access logs and the browser history. That contradicts the text "Nothing is sent to a server" (form.note, privacy.p3). `novalidate` also turns off the browser's own checks in that case.
@@ -117,7 +117,7 @@ Testing in the browser pane changed its saved `localStorage` language, but I set
 - The ~40-line header is copied in index.html and 404.html. That is acceptable without a build step, but check-site should compare the two headers.
 - check-site's Kazakh test only needs 3 Kazakh-specific letters anywhere in the dictionary, so it would pass a Kazakh dictionary that is mostly Russian. Make it check each value, for example flag kk values with no Kazakh letters that do not match ru or en.
 
-### Checked and OK
+##### Checked and OK
 - **Course markers:** All 8 `data-section` blocks are present. `lang-kk`, `lang-ru` and `lang-en` are on index.html and 404.html. `data-testid="menu"` is on a real button with `aria-expanded` and `aria-controls`. The page has utf-8, the viewport meta and a meaningful translated title. Every `<img>` has an alt. There are no `http://` URLs apart from the SVG xmlns.
 - **Mobile layout:** No horizontal scroll at 375 px in ru or kk; I verified this in the browser. Escape closes the menu and returns focus.
 - **Language switching:** `<html lang>` changes. Title, meta description, alt and aria-label are translated. `aria-pressed` is set. The choice is saved in localStorage and restored, and `?lang=` wins without overwriting a saved choice (AC-03/04). Visible form errors are translated again after a language switch.

@@ -13,7 +13,7 @@ any language.
 | education | KBTU – BSc Information Systems, 2024–2028 (expected); BIL (Bilim-Innovation Lyceum), Kokshetau | ✔ | ✔ | ✔ | CV; author's answer 2026-12-06 | Author |
 | subjects | 8 Fall 2026 courses with one-line descriptions, no grades | ✔ | ✔ | ✔ | Course list in the author's MS Teams | Author |
 | activities | Versola role, Nomad Hackathon 1st place, hobbies (gym, hackathons, open source) | ✔ | ✔ | ✔ | CV; author's answer | Author |
-| projects | Versola, versola-cli, OquCRM (public repos), Lovers Gym (private, no link) | ✔ | ✔ | ✔ | Public GitHub repos; CV | Author / Versola contributors |
+| projects | Versola, versola-cli, OquCRM, Lovers Gym (all public repositories) | ✔ | ✔ | ✔ | Public GitHub repos; CV | Author / Versola contributors |
 | plans | Degree until 2028; backend / security engineering in identity and authentication | ✔ | ✔ | ✔ | CV ("looking for a backend engineering role") | Author |
 | contact | GitHub, LinkedIn, e-mail links; form labels and validation messages | ✔ | ✔ | ✔ | Author's answer (which contacts to show) | Author |
 | privacy | Privacy statement | ✔ | ✔ | ✔ | — | Author |
@@ -31,6 +31,7 @@ External items:
 | Icons from libraries | none used | — | — |
 | Fonts | system fonts only, nothing downloaded | — | — |
 | Links to github.com, linkedin.com | public profiles / repositories | Author, Versola contributors | Linking only |
+| Terminal card in the hero (`whoami`, `cat role.txt` …) | Written for the site | Author | Kept in English on purpose in all three languages (marked `lang="en"`): it imitates shell commands; its caption is translated |
 
 ## Public / private / omitted
 
@@ -52,7 +53,6 @@ External items:
 | Documents, certificates, diplomas | Omitted | Course rule |
 | Personal photos | Omitted | A monogram avatar is used instead |
 | Information about other people (teammates, colleagues) | Omitted | No permission was asked, so no names or photos of other people are published |
-| Lovers Gym repository link | Private | The repository is private |
 
 ## Permissions
 
@@ -68,8 +68,8 @@ External items:
 | Oversharing via metadata | Photos with EXIF / location | No photos; only hand-written SVG |
 | Copyright | Copying a design or assets from reference sites | Only general patterns studied; no code, images or fonts copied (`LICENSES.md`) |
 | False claims | AI adds achievements, numbers or skills | Agent may use only `context-facts.md`; every number ("200+ PRs", "9 vulnerabilities") checked against the CV; course descriptions kept general |
-| Bias in generated text | AI tends to write inflated, salesy wording or one-sided language versions | Plain tone requested; all three versions compared line by line so they say the same thing (see `04_testing.md`) |
-| Wrong or machine-like Kazakh | AI writing Russian words in Kazakh | Line-by-line language review; check script requires Kazakh letters in the kk dictionary; final read-through by the author (a Kazakh and Russian speaker) is recorded in `08_checkpoints.md` |
+| Bias in generated text | AI tends to write inflated, salesy wording or one-sided language versions | Plain tone requested; the review agent compared kk / ru / en line by line and 9 wording differences were fixed (R-12 in `05_ai_review.md`) |
+| Wrong or machine-like Kazakh | AI writing Russian words in Kazakh | Line-by-line language review; check script requires Kazakh letters in the kk dictionary; the check script also fails if a Kazakh text is a copy of the Russian one |
 | Account security | Hosting and GitHub accounts | Hosting password is never written in the repo, documents or AI prompts; no FTP credentials in any file; the AI agent never typed passwords – the author signed in personally |
 | Secrets in public repo | Tokens or passwords committed by mistake | Nothing secret is needed by the site; `git log -p` checked before tagging |
 | Spam to the published e-mail | Address visible on the page | Accepted risk; it is a contact address and can be filtered |

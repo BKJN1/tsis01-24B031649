@@ -20,7 +20,8 @@ and the author's public GitHub profile. Nothing here is invented.
   - versola-cli – https://github.com/versolauth/versola-cli (public)
   - OquCRM – CRM with AI for education centers, Next.js + Supabase, UI in en/ru/kk –
     https://github.com/BKJN1/oqucrm (public)
-  - Lovers Gym – personal workout diary PWA, React + Firebase (repository is private: no link)
+  - Lovers Gym – personal workout diary PWA, React + Firebase – https://github.com/BKJN1/lovers-gym
+    (public; it was private when this file was first written and was found public during the final review)
 - Hobbies / extracurricular: gym and strength training, hackathons, open-source contribution.
 - Fall 2026 courses (from the author's MS Teams): Software Engineering (CSCI2208),
   Basics of Information Systems, Fundamentals of Business for Information Systems,

@@ -33,14 +33,15 @@ committed as `d3dc7c3`.
 
 ## Review findings
 
-How each important finding was verified by me: I opened the cited lines, and for behaviour
-findings re-ran the check in the browser pane (focus order, accessible names, mailto length) or
-recalculated contrast.
+How each important finding was verified: I opened the cited lines myself; behaviour findings
+(focus order, accessible names, mailto length) were re-checked with Claude Code driving the
+desktop browser pane, and contrast values were recalculated by the agent and checked against
+the CSS values.
 
 | ID | Suggestion | Decision | Reason | Evidence (commit, file, test) |
 | --- | --- | --- | --- | --- |
-| R-01 | Form submits as GET (data in the URL) if JavaScript fails; hide it without JS and use `method="post"` | accepted | Contradicted our own privacy text "nothing is sent to a server" | `d3dc7c3`, `src/index.html` (form `hidden` + `method="post"`), `src/js/main.js` `initForm()`, `src/css/style.css` `[hidden]`; T-16 |
-| R-02 | Mailto URL can grow to 11 000+ characters for Cyrillic text; lower `maxlength` to ~300 | corrected | The risk is real, but `maxlength` 300 would make the form useless. Instead the encoded URL length is checked (limit 1800) and a translated message asks to shorten or write directly | `d3dc7c3`, `src/js/main.js` `MAX_MAILTO`, key `form.err.tooLong`; T-17 |
+| R-01 | Form submits as GET (data in the URL) if JavaScript fails; hide it without JS and use `method="post"` | accepted | Contradicted our own privacy text "nothing is sent to a server" | `d3dc7c3`, `src/index.html` (form `hidden` + `method="post"`), `src/js/main.js` `initForm()`, `src/css/style.css` `[hidden]`; T-17 |
+| R-02 | Mailto URL can grow to 11 000+ characters for Cyrillic text; lower `maxlength` to ~300 | corrected | The risk is real, but `maxlength` 300 would make the form useless. Instead the encoded URL length is checked (limit 1800) and a translated message asks to shorten or write directly | `d3dc7c3`, `src/js/main.js` `MAX_MAILTO`, key `form.err.tooLong`; T-18 |
 | R-03 | Mobile menu panel is before the button in the DOM, so Tab after opening goes into `main` | accepted | Confirmed focus order skip → links → KK RU EN → Menu → main at 375 px | `d3dc7c3`, `src/js/main.js` (focus first link on open, close on focusout); T-07 |
 | R-04 | Form and switch borders ~1.6:1 / 1.9:1, below WCAG 1.4.11 (3:1) | accepted | Recalculated: below 3:1 | `d3dc7c3`, `src/css/style.css` `--control-border` (3.11:1 light, 3.97:1 dark) |
 | R-05 | GitHub Pages mirror breaks root paths in `404.html` and sends no CSP headers; drop it or add `<base>` / meta CSP | rejected | InfinityFree is the graded host and serves from the domain root; the mirror is only an extra HTTPS copy for early testing. A `<base>` per host would need a build step. The limitation is documented instead | `docs/06_deployment.md` (hosting limitations) |
