@@ -47,6 +47,14 @@ Main: https://24b031649.page.gd/
    `src/` (including `.htaccess`, `css/`, `js/`, `img/`).
 4. Open the HTTPS URL and run the checks below.
 
+## Upload log
+
+| When (2026-12-06) | What was uploaded | How |
+| --- | --- | --- |
+| First launch | `src/` after review round 2 (commit `3a21748` content) | Online File Manager → Upload → *Zip & Extract* into `htdocs/` (8 files). The archive was built from `src/` and fetched into the File Manager page from a temporary branch of the repository (deleted afterwards), because the desktop browser pane cannot pick local files. |
+| After the user test | Terminal card highlighting, two courses removed (commit `55163ff`) | Same method, files overwritten |
+| Final | Versioned asset URLs `?v=1.0` (so no visitor keeps an old cached CSS) and UTF-8 charset for CSS/JS/SVG (commit `5d91447`) | Same method; checked live: 6 courses, new terminal colors, assets loaded with `?v=1.0` |
+
 ## Checks on hosted site
 
 GitHub Pages mirror (2026-12-06), Claude desktop browser pane:
