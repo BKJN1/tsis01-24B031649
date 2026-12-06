@@ -181,19 +181,44 @@
       var email = fields.email.value.trim();
       var message = fields.message.value.trim();
       var body = message + '\n\n— ' + name + ' <' + email + '>';
-      var href = 'mailto:' + RECIPIENT +
-        '?subject=' + encodeURIComponent(tr('form.subject')) +
-        '&body=' + encodeURIComponent(body);
+      var href = mailtoHref(body);
 
-      if (href.length > MAX_MAILTO) {
-        setStatus('form.err.tooLong', 'error');
-        fields.message.focus();
+      if (href.length <= MAX_MAILTO) {
+        setStatus('form.ok', 'ok');
+        window.location.href = href;
         return;
       }
 
-      setStatus('form.ok', 'ok');
-      window.location.href = href;
+      /* Too long for a mailto: link (Cyrillic text is ~6 encoded characters per letter).
+         Copy the full message to the clipboard and open the mail app with a short
+         body asking to paste it. Without a working Clipboard API, ask to shorten. */
+      function tooLong() {
+        setStatus('form.err.tooLong', 'error');
+        fields.message.focus();
+      }
+      var clipboard = window.navigator && window.navigator.clipboard;
+      if (!clipboard || typeof clipboard.writeText !== 'function') {
+        tooLong();
+        return;
+      }
+      var copying;
+      try {
+        copying = clipboard.writeText(body);
+      } catch (err) {
+        tooLong();
+        return;
+      }
+      Promise.resolve(copying).then(function () {
+        setStatus('form.copied', 'ok');
+        window.location.href = mailtoHref(tr('form.pasteBody'));
+      }, tooLong);
     });
+
+    function mailtoHref(body) {
+      return 'mailto:' + RECIPIENT +
+        '?subject=' + encodeURIComponent(tr('form.subject')) +
+        '&body=' + encodeURIComponent(body);
+    }
 
     /* Keep visible messages in the current language after a switch. */
     document.addEventListener('i18n:change', function () {

@@ -25,6 +25,13 @@ jobs:
       - name: Automated site checks
         run: node tools/check-site.mjs
       - uses: actions/configure-pages@v5
+      # src/404.html uses root paths (/css/…, /, /#privacy) for InfinityFree, which serves the
+      # site from the domain root. The Pages mirror is a project site under /tsis01-24B031649/,
+      # so only this CI copy gets the prefix (src/ in the repository is not changed).
+      - name: Prefix 404.html root paths for the project-site mirror
+        run: |
+          sed -i 's#="/#="/tsis01-24B031649/#g' src/404.html
+          grep -o '\(href\|src\)="[^"]*"' src/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: src
