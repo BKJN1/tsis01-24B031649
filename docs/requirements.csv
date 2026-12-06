@@ -18,7 +18,7 @@ NFR-04,NFR,,"Privacy: no phone number, home address, grades, GPA, documents or p
 NFR-05,NFR,,"Security: HTTPS only, no http:// assets, no secrets in the repository, Content-Security-Policy and safe external links",high,2
 NFR-06,NFR,,"Performance: total page weight under 200 KB, no external fonts or libraries, no render-blocking third-party requests",medium,2
 NFR-07,NFR,,"Maintainability: all texts in one i18n dictionary with identical keys in kk, ru and en; a check script reports missing keys",medium,1
-NFR-08,NFR,,"Compatibility: current Chrome, Firefox, Edge and mobile browsers; UTF-8 and viewport meta on every page",medium,2
+NFR-08,NFR,,"Compatibility: current Chromium-based browsers (Chrome, Edge) and mobile browsers; UTF-8 and viewport meta on every page",medium,2
 US-01,US,FR-03,"As a teacher I want to switch the site language so that I can check full kk, ru and en support",high,1
 US-02,US,FR-04,"As a returning visitor I want my language to be remembered so that I do not choose it again",medium,2
 US-03,US,FR-02,"As a mobile visitor I want a usable menu and layout at 375 px so that I can read everything on my phone",high,1

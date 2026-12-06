@@ -1,6 +1,7 @@
 Repository: https://github.com/BKJN1/tsis01-24B031649
 Release tag: v1.0 (https://github.com/BKJN1/tsis01-24B031649/tree/v1.0)
-Vibe platform project: https://github.com/BKJN1/tsis01-24B031649 (Claude Code desktop app – no hosted project page; the work lives in this repository) AI exchanges: https://github.com/BKJN1/tsis01-24B031649/tree/main/ai
+Vibe platform project: https://github.com/BKJN1/tsis01-24B031649 (Claude Code desktop app – no hosted project page; the work lives in this repository)
+AI exchanges: https://github.com/BKJN1/tsis01-24B031649/tree/main/ai
 Mirror (HTTPS): https://bkjn1.github.io/tsis01-24B031649/
 Licenses: https://github.com/BKJN1/tsis01-24B031649/blob/main/LICENSES.md
 Diagram sources: https://github.com/BKJN1/tsis01-24B031649/tree/main/docs/diagrams

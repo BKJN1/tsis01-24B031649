@@ -175,7 +175,7 @@ def main() -> None:
     s = base(prs, "Summary of the report", "Definition of done")
     bullets(s, [
         f"Public HTTPS site: {sub['site_url']}",
-        f"Repository: {sub['repo_url']} · release tag {sub['release_tag']} · {commits} commits",
+        f"Repository: {sub['repo_url']} · release tag {sub['release_tag']} · history of small, meaningful commits",
         "01_Report.pdf – requirements, privacy, design, diagrams, tests, review, deployment, reflection, checkpoints",
         "03_AI_Evidence.pdf – exact prompts and complete responses with my evaluation",
         "Next improvement: per-language URLs for search engines and a real user test on more phones",

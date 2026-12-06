@@ -15,7 +15,7 @@
   "has_auth": false,
   "known_limitations": [
     "Translation happens in the browser: without JavaScript the page is shown in English only",
-    "Tested only in Chromium-based browsers (Claude desktop browser pane, Microsoft Edge); Firefox and Safari not tested",
+    "Desktop tests only in Chromium-based browsers (Claude desktop browser pane, Microsoft Edge); Safari only in one manual test on an iPhone (T-29); Firefox not tested",
     "Contact form opens the visitor's e-mail app (mailto); nothing is sent without an e-mail client",
     "GitHub Pages mirror ignores .htaccess, so it sends no Content-Security-Policy or other security headers; InfinityFree is the main host",
     "Course descriptions are short general summaries, not quotes from the syllabi"

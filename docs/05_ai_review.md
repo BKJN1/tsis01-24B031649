@@ -81,7 +81,7 @@ commit `3a21748`):
 | Q-11 | "Things I build" overclaims for Versola | accepted | I contribute to Versola, I did not build it alone | `3a21748`, `proj.title` |
 | Q-12 | Empty space under the contact links on desktop | accepted | Visual balance | `3a21748`, `.contact-info` sticky ≥ 896 px |
 
-Second-round summary: 8 accepted, 2 corrected, 2 rejected.
+Second-round summary: 7 accepted, 3 corrected, 2 rejected.
 
 ## Earlier AI suggestions that I corrected or rejected
 
