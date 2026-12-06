@@ -1,6 +1,7 @@
 # Bekezhan Argin — personal website (InfinityFree, Apache)
 
 AddDefaultCharset UTF-8
+AddCharset UTF-8 .css .js .svg
 AddType image/svg+xml .svg
 AddType text/javascript .js
 
