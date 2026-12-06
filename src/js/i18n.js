@@ -441,8 +441,7 @@
     var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
     for (var i = 0; i < list.length; i++) {
       var code = String(list[i] || '').toLowerCase().slice(0, 2);
-      if (code === 'kk' || code === 'ru') return code;
-      if (code === 'en') return 'en';
+      if (isSupported(code)) return code;
     }
     return null;
   }
@@ -556,12 +555,6 @@
     init();
   }
 
-  window.I18N = I18N;
-  window.setLanguage = setLanguage;
-  window.i18n = {
-    t: t,
-    setLanguage: setLanguage,
-    getLanguage: function () { return current; },
-    supported: SUPPORTED.slice()
-  };
+  window.I18N = I18N; /* read by tools/check-site.mjs */
+  window.i18n = { t: t, setLanguage: setLanguage };
 })();

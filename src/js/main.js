@@ -18,7 +18,6 @@
     function setOpen(open) {
       button.setAttribute('aria-expanded', open ? 'true' : 'false');
       nav.classList.toggle('is-open', open);
-      document.body.classList.toggle('menu-open', open);
     }
 
     function isOpen() {
@@ -50,58 +49,32 @@
   }
 
   /* ---------- Fade-up reveal on scroll ----------
-   * Content must never depend on scrolling to become visible (screenshots,
-   * printing, checkers that do not scroll). So:
-   *  - elements already on the first screen at load are shown at once (no animation);
-   *  - only elements below the fold are animated when they scroll into view;
-   *  - without IntersectionObserver, with reduced motion and before printing
-   *    everything is shown immediately;
-   *  - a safety timeout shows everything after REVEAL_TIMEOUT ms anyway
-   *    (1 s + the 0.6 s fade = fully visible by ~1.6 s after start).
+   * Nothing is ever hidden in advance: .reveal elements are fully visible by
+   * default (screenshots, print, no-JS, checkers that do not scroll). The fade-up
+   * keyframe animation (style.css, .is-revealing) is started only when an element
+   * scrolls into view, so it is at opacity 0 only during the animation itself.
+   * Elements already on screen at load (the first IntersectionObserver report
+   * for each element) are left alone. No timers. Skipped for reduced motion and
+   * without IntersectionObserver.
    */
-  var REVEAL_TIMEOUT = 1000;
-
   function initReveal() {
     var items = document.querySelectorAll('.reveal');
-    if (!items.length) return;
-
-    function showAll() {
-      for (var i = 0; i < items.length; i++) items[i].classList.add('is-visible');
-    }
-
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || !('IntersectionObserver' in window)) {
-      showAll();
-      return;
-    }
+    if (!items.length || reduced || !('IntersectionObserver' in window)) return;
 
-    /* Mark above-the-fold elements visible before hiding anything. */
-    var fold = window.innerHeight || document.documentElement.clientHeight;
-    var pending = [];
-    for (var a = 0; a < items.length; a++) {
-      if (items[a].getBoundingClientRect().top < fold) items[a].classList.add('is-visible');
-      else pending.push(items[a]);
-    }
-    if (!pending.length) return;
-
-    document.documentElement.classList.add('reveal-ready');
+    var seen = new WeakSet();
     var observer = new IntersectionObserver(function (entries) {
-      for (var j = 0; j < entries.length; j++) {
-        if (entries[j].isIntersecting) {
-          entries[j].target.classList.add('is-visible');
-          observer.unobserve(entries[j].target);
-        }
+      for (var i = 0; i < entries.length; i++) {
+        var el = entries[i].target;
+        var initial = !seen.has(el);
+        seen.add(el);
+        if (!entries[i].isIntersecting) continue;
+        observer.unobserve(el);
+        if (!initial) el.classList.add('is-revealing');
       }
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    });
 
-    for (var k = 0; k < pending.length; k++) observer.observe(pending[k]);
-
-    function finish() {
-      observer.disconnect();
-      showAll();
-    }
-    window.setTimeout(finish, REVEAL_TIMEOUT);
-    window.addEventListener('beforeprint', finish);
+    for (var k = 0; k < items.length; k++) observer.observe(items[k]);
   }
 
   /* ---------- Contact form ---------- */
