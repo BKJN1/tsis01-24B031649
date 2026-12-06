@@ -44,7 +44,7 @@ index.html
 
 - Desktop: section links in the header; the header is sticky so the language buttons are always
   visible.
-- Mobile (< 900 px): the section links are hidden behind the menu button
+- Mobile and tablet (< 1024 px): the section links are hidden behind the menu button
   (`data-testid="menu"`, `aria-expanded`, `aria-controls`). The language buttons stay in the
   header bar, outside the menu, so a language change is one tap on every screen. The menu
   closes after a link is chosen or Escape is pressed.
