@@ -11,7 +11,7 @@ any language.
 | header / nav | Name, section links, language buttons, menu label | ✔ | ✔ | ✔ | — | Author |
 | intro | Name, role line, short summary, buttons, terminal card, avatar alt | ✔ | ✔ | ✔ | Author's CV | Author |
 | education | KBTU – BSc Information Systems, 2024–2028 (expected); BIL (Bilim-Innovation Lyceum), Kokshetau | ✔ | ✔ | ✔ | CV; author's answer 2026-12-06 | Author |
-| subjects | 8 Fall 2026 courses with one-line descriptions, no grades | ✔ | ✔ | ✔ | Course list in the author's MS Teams | Author |
+| subjects | 6 Fall 2026 courses with one-line descriptions, no grades | ✔ | ✔ | ✔ | Course list in the author's MS Teams | Author |
 | activities | Versola role, Nomad Hackathon 1st place, hobbies (gym, hackathons, open source) | ✔ | ✔ | ✔ | CV; author's answer | Author |
 | projects | Versola, versola-cli, OquCRM, Lovers Gym (all public repositories) | ✔ | ✔ | ✔ | Public GitHub repos; CV | Author / Versola contributors |
 | plans | Degree until 2028; backend / security engineering in identity and authentication | ✔ | ✔ | ✔ | CV ("looking for a backend engineering role") | Author |

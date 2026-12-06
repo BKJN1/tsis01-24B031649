@@ -29,7 +29,7 @@ index.html
 ├─ main
 │  ├─ section[data-section=intro]       avatar, h1, role, summary, CTAs, terminal card
 │  ├─ section[data-section=education]   KBTU, BIL Kokshetau (timeline cards)
-│  ├─ section[data-section=subjects]    8 course cards
+│  ├─ section[data-section=subjects]    6 course cards
 │  ├─ section[data-section=activities]  work, hackathon, hobbies
 │  ├─ section[data-section=projects]    4 project cards with stack tags
 │  ├─ section[data-section=plans]       vertical timeline

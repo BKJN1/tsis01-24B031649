@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All executed tests with expected and actual results are in `docs/tests.csv` (28 tests,
+All executed tests with expected and actual results are in `docs/tests.csv` (30 tests,
 every AC-01…AC-15 covered at least once). This document explains how they were run and what
 was found.
 
@@ -29,6 +29,7 @@ was found.
 | — | NFR-03 accessibility | T-22 | PASS (after fixes R-03, R-04, R-08) |
 | — | visual quality | T-24 | PASS (after fixes Q-04 … Q-07) |
 | — | deployed InfinityFree site | T-25 – T-28 | PASS |
+| — | manual test with another person | T-29, T-30 | PASS (after terminal fix) |
 
 ## Automated checks
 
@@ -57,10 +58,7 @@ and taking screenshots (`docs/evidence/`).
 
 ## Manual user testing
 
-**Status: not yet done with another person at the time of writing this section.** The brief
-requires at least one other person. The plan below is ready; the results must be filled in by
-me after a classmate or friend has tried the site on their own phone. I will not record a
-result that did not happen.
+Done on 2026-12-06 with one classmate on the deployed InfinityFree site (test T-29).
 
 | Task for the tester | What to observe |
 | --- | --- |
@@ -70,8 +68,18 @@ result that did not happen.
 | Send me a test message with the form | Does the mail app open with the text? |
 | Read the privacy statement | Is it understandable? |
 
-Result (to be completed): tester (first name only, with permission), device, date,
-problems found, fixes made.
+| Item | Result |
+| --- | --- |
+| Tester | Bağdar (classmate; first name only, with permission) |
+| Device / browser | iPhone, Safari |
+| Date | 2026-12-06 (the tester wrote "06.11.2026" in the message; the test took place on 6 December – the site went live that day) |
+| Tasks | All completed – "everything OK" |
+| Problem found | The terminal card in the hero "looks like one solid block of text"; key places should be highlighted |
+| Fix | Commands dimmed, key values (name, Versola, KBTU) yellow, skills green, blank lines between command blocks; contrast checked (T-30) |
+
+At the same time I reviewed the content myself and found that two listed courses (AI
+Fundamentals, UX/UI) are not my courses: they came from the list of Teams teams. Both were
+removed from the site and the facts file (T-12).
 
 ## Defects and corrections
 
@@ -83,6 +91,8 @@ problems found, fixes made.
 | D-04 | UI test (T-05) | A shared `?lang=` link overwrote a returning visitor's saved language | `?lang=` shown but only saved if nothing was saved before | `f4776b0` |
 | D-05 | my review of the hosting | Privacy text claimed "no cookies" although the free host may set a security cookie | Wording: the site sets no cookies; the host may set a technical one | `f4776b0` |
 | Q-01…Q-12 | fresh QA of the deployed mirror | Broken mirror 404 page, long Cyrillic messages refused, alignment, error border, line breaks, wording, Lovers Gym shown as private although public | See `docs/05_ai_review.md` (second round) | `3a21748` |
+| U-01 | manual user test (T-29) | Terminal card read as a solid block of text | Highlighted key values, dimmed commands, spacing | see commit "User test fixes" |
+| U-02 | my own content review | Two courses listed that I do not take | Removed AI Fundamentals and UX/UI | see commit "User test fixes" |
 | R-01…R-12 | agentic review | Form without JS, menu focus order, border contrast, mailto length, CSP, language of parts, link names, status message, unsupported claims, translation wording | See `docs/05_ai_review.md` | `d3dc7c3` |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup

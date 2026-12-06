@@ -26,6 +26,8 @@
   --term-text: #d7dbe2;
   --term-muted: #8b93a1;
   --term-accent: #7fb8ff;
+  --term-key: #ffd479;    /* highlighted values in the terminal card */
+  --term-skill: #86e0a8;
 
   --radius: 13px;
   --radius-sm: 8px;
@@ -409,7 +411,12 @@ html:not(.js) .nav-list { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.t-prompt { color: var(--term-accent); }
+.t-prompt { color: var(--term-accent); font-weight: 700; }
+.t-cmd { color: var(--term-muted); }
+.t-dim { color: var(--term-muted); }
+.t-out { color: var(--term-text); }
+.t-key { color: var(--term-key); font-weight: 700; }
+.t-skill { color: var(--term-skill); }
 .terminal-caption {
   padding: 0.55rem 1.1rem;
   border-top: 1px solid rgba(255, 255, 255, 0.08);

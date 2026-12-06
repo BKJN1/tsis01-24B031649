@@ -66,10 +66,6 @@
       'subj.pbi.desc': 'Preparing and modeling data, then building reports and dashboards in Power BI.',
       'subj.cyber.name': 'Cybersecurity Essentials',
       'subj.cyber.desc': 'Common threats, basic defenses and secure everyday practices.',
-      'subj.ai.name': 'AI Fundamentals',
-      'subj.ai.desc': 'The basic ideas and methods of artificial intelligence and machine learning.',
-      'subj.ux.name': 'UX/UI',
-      'subj.ux.desc': 'Designing interfaces around user needs, usability and visual clarity.',
       'subj.abai.name': 'Abai studies (Абайтану)',
       'subj.abai.desc': 'The life, poetry and philosophical ideas of Abai Kunanbayuly.',
 
@@ -200,10 +196,6 @@
       'subj.pbi.desc': 'Подготовка и моделирование данных, построение отчётов и дашбордов в Power BI.',
       'subj.cyber.name': 'Основы кибербезопасности',
       'subj.cyber.desc': 'Распространённые угрозы, базовые меры защиты и безопасные повседневные практики.',
-      'subj.ai.name': 'Основы искусственного интеллекта',
-      'subj.ai.desc': 'Базовые идеи и методы искусственного интеллекта и машинного обучения.',
-      'subj.ux.name': 'UX/UI',
-      'subj.ux.desc': 'Проектирование интерфейсов с учётом потребностей пользователей, удобства и визуальной ясности.',
       'subj.abai.name': 'Абаеведение (Абайтану)',
       'subj.abai.desc': 'Жизнь, поэзия и философские идеи Абая Кунанбаева.',
 
@@ -334,10 +326,6 @@
       'subj.pbi.desc': 'Деректерді дайындау және модельдеу, Power BI-да есептер мен дашбордтар құру.',
       'subj.cyber.name': 'Киберқауіпсіздік негіздері',
       'subj.cyber.desc': 'Жиі кездесетін қауіптер, негізгі қорғаныс шаралары және күнделікті қауіпсіз әдеттер.',
-      'subj.ai.name': 'Жасанды интеллект негіздері',
-      'subj.ai.desc': 'Жасанды интеллект пен машиналық оқытудың негізгі идеялары мен әдістері.',
-      'subj.ux.name': 'UX/UI',
-      'subj.ux.desc': 'Пайдаланушы қажеттілігіне, қолайлылыққа және көрнекі айқындыққа сүйеніп интерфейс жобалау.',
       'subj.abai.name': 'Абайтану',
       'subj.abai.desc': 'Абай Құнанбайұлының өмірі, поэзиясы және философиялық ой-пікірлері.',
 

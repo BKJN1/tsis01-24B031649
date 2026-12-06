@@ -23,10 +23,11 @@ and the author's public GitHub profile. Nothing here is invented.
   - Lovers Gym – personal workout diary PWA, React + Firebase – https://github.com/BKJN1/lovers-gym
     (public; it was private when this file was first written and was found public during the final review)
 - Hobbies / extracurricular: gym and strength training, hackathons, open-source contribution.
-- Fall 2026 courses (from the author's MS Teams): Software Engineering (CSCI2208),
-  Basics of Information Systems, Fundamentals of Business for Information Systems,
-  Power BI: business analysis and data visualisation, Cybersecurity Essentials,
-  AI Fundamentals, UX/UI, Abai studies (Абайтану).
+- Fall 2026 courses: Software Engineering (CSCI2208), Basics of Information Systems,
+  Fundamentals of Business for Information Systems, Power BI: business analysis and data
+  visualisation, Cybersecurity Essentials, Abai studies (Абайтану).
+  (Correction 2026-12-06: "AI Fundamentals" and "UX/UI" were first copied from the list of
+  Teams teams, but the author does not take these courses, so they were removed.)
 - Skills: Scala (ZIO), Go, Java, Python, TypeScript, SQL, PostgreSQL, Docker, OAuth 2.1 / OIDC.
 - Future plans: finish the Information Systems degree at KBTU (2028); grow as a backend /
   security engineer working on identity and authentication systems.

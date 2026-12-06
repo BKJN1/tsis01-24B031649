@@ -32,7 +32,7 @@ Actions on every push. I checked the language switching, the 375 px layout, the 
 form messages and the loaded resources myself on the deployed HTTPS copy, and after the InfinityFree launch I confirmed HTTPS, the translated 404 page and the active security policy on the real host. The agentic review
 found 13 issues; I confirmed each one before deciding. I accepted eight, corrected three
 (for example, a 300-character message limit would have made the form useless, so I limited
-the encoded mail link instead) and rejected two with reasons. I also compared the Kazakh and
+the encoded mail link instead) and rejected two with reasons. A classmate tested the live site on an iPhone; the only remark, the plain terminal card, was fixed. I also compared the Kazakh and
 Russian texts line by line with the English ones, because the review showed that small
 wording differences change meaning, such as "the Versola project's engineer" versus
 "engineer at Versola".
