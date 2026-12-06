@@ -1,17 +1,23 @@
 {
-  "student_id": "",
-  "full_name": "",
-  "group": "",
-  "site_url": "https://",
-  "repo_url": "https://github.com/",
+  "student_id": "24B031649",
+  "full_name": "Bekezhan Argin",
+  "group": "Thu, 14 - 17",
+  "site_url": "INFINITYFREE_URL",
+  "repo_url": "https://github.com/BKJN1/tsis01-24B031649",
   "release_tag": "v1.0",
-  "vibe_platform": "",
-  "vibe_project_url": "",
+  "vibe_platform": "Claude Code",
+  "vibe_project_url": "https://github.com/BKJN1/tsis01-24B031649",
   "languages": [
     "kk",
     "ru",
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "Translation happens in the browser: without JavaScript the page is shown in English only",
+    "Tested only in Chromium-based browsers (Claude desktop browser pane, Microsoft Edge); Firefox and Safari not tested",
+    "Contact form opens the visitor's e-mail app (mailto); nothing is sent without an e-mail client",
+    "GitHub Pages mirror has no security headers and an unstyled 404 page; InfinityFree is the main host",
+    "Course descriptions are short general summaries, not quotes from the syllabi"
+  ]
 }
