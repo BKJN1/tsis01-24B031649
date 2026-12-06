@@ -66,12 +66,12 @@
 
         <figure class="terminal">
           <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-<pre class="terminal-body"><code><span class="t-prompt">$</span> whoami
+<pre class="terminal-body" lang="en"><code><span class="t-prompt">$</span> whoami
 bekezhan-argin
 <span class="t-prompt">$</span> cat role.txt
 backend engineer @ versola
 <span class="t-prompt">$</span> cat study.txt
-kbtu · bsc information systems · 2024–2028
+kbtu · bsc information systems · 2024–2028 (exp.)
 <span class="t-prompt">$</span> ls skills/
 scala(zio)  go  java  python
 typescript  sql  postgresql
@@ -200,22 +200,22 @@ docker  oauth2.1/oidc</code></pre>
         </header>
         <div class="grid grid-2">
           <article class="card project reveal">
-            <h3>Versola</h3>
+            <h3 id="proj-versola-title">Versola</h3>
             <p data-i18n="proj.versola.desc">Open-source, self-hosted OAuth 2.1 / OpenID Connect server. I work on it as a backend engineer and core contributor.</p>
             <ul class="tags" role="list"><li class="tag">OAuth 2.1</li><li class="tag">OpenID Connect</li></ul>
-            <a class="link project-link" href="https://github.com/versolauth/versola" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.link">View on GitHub</span> <span aria-hidden="true">↗</span><span class="visually-hidden" data-i18n="a11y.newTab">(opens in a new tab)</span></a>
+            <a class="link project-link" href="https://github.com/versolauth/versola" aria-describedby="proj-versola-title" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.link">View on GitHub</span> <span aria-hidden="true">↗</span><span class="visually-hidden" data-i18n="a11y.newTab"> (opens in a new tab)</span></a>
           </article>
           <article class="card project reveal">
-            <h3>versola-cli</h3>
+            <h3 id="proj-cli-title">versola-cli</h3>
             <p data-i18n="proj.cli.desc">Installer, upgrade and backup tool for Versola, written in Go. I am its sole author.</p>
             <ul class="tags" role="list"><li class="tag">Go</li><li class="tag">CLI</li></ul>
-            <a class="link project-link" href="https://github.com/versolauth/versola-cli" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.link">View on GitHub</span> <span aria-hidden="true">↗</span><span class="visually-hidden" data-i18n="a11y.newTab">(opens in a new tab)</span></a>
+            <a class="link project-link" href="https://github.com/versolauth/versola-cli" aria-describedby="proj-cli-title" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.link">View on GitHub</span> <span aria-hidden="true">↗</span><span class="visually-hidden" data-i18n="a11y.newTab"> (opens in a new tab)</span></a>
           </article>
           <article class="card project reveal">
-            <h3>OquCRM</h3>
+            <h3 id="proj-oqucrm-title">OquCRM</h3>
             <p data-i18n="proj.oqucrm.desc">CRM with AI for education centres; the interface is available in English, Russian and Kazakh.</p>
             <ul class="tags" role="list"><li class="tag">Next.js</li><li class="tag">Supabase</li></ul>
-            <a class="link project-link" href="https://github.com/BKJN1/oqucrm" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.link">View on GitHub</span> <span aria-hidden="true">↗</span><span class="visually-hidden" data-i18n="a11y.newTab">(opens in a new tab)</span></a>
+            <a class="link project-link" href="https://github.com/BKJN1/oqucrm" aria-describedby="proj-oqucrm-title" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.link">View on GitHub</span> <span aria-hidden="true">↗</span><span class="visually-hidden" data-i18n="a11y.newTab"> (opens in a new tab)</span></a>
           </article>
           <article class="card project reveal">
             <h3>Lovers Gym</h3>
@@ -260,15 +260,15 @@ docker  oauth2.1/oidc</code></pre>
         </header>
         <div class="grid grid-contact">
           <div class="reveal">
-            <p class="section-intro" data-i18n="contact.text">The fastest way to reach me is e-mail or LinkedIn. My code is on GitHub.</p>
+            <p class="section-intro" data-i18n="contact.text">You can reach me by e-mail or LinkedIn; my code is on GitHub.</p>
             <ul class="contact-list" role="list">
               <li>
                 <span class="contact-key">GitHub</span>
-                <a class="link" href="https://github.com/BKJN1" target="_blank" rel="noopener noreferrer">github.com/BKJN1<span class="visually-hidden" data-i18n="a11y.newTab">(opens in a new tab)</span></a>
+                <a class="link" href="https://github.com/BKJN1" target="_blank" rel="noopener noreferrer">github.com/BKJN1<span class="visually-hidden" data-i18n="a11y.newTab"> (opens in a new tab)</span></a>
               </li>
               <li>
                 <span class="contact-key">LinkedIn</span>
-                <a class="link" href="https://www.linkedin.com/in/bekezhan-argin-83537b327" target="_blank" rel="noopener noreferrer">bekezhan-argin<span class="visually-hidden" data-i18n="a11y.newTab">(opens in a new tab)</span></a>
+                <a class="link" href="https://www.linkedin.com/in/bekezhan-argin-83537b327" target="_blank" rel="noopener noreferrer">bekezhan-argin<span class="visually-hidden" data-i18n="a11y.newTab"> (opens in a new tab)</span></a>
               </li>
               <li>
                 <span class="contact-key" data-i18n="contact.emailLabel">E-mail</span>
@@ -277,7 +277,7 @@ docker  oauth2.1/oidc</code></pre>
             </ul>
           </div>
 
-          <form class="card contact-form reveal" id="contact-form" novalidate aria-labelledby="form-title">
+          <form class="card contact-form reveal" id="contact-form" method="post" novalidate hidden aria-labelledby="form-title">
             <h3 id="form-title" data-i18n="form.title">Write a message</h3>
             <div class="field">
               <label for="cf-name" data-i18n="form.name">Name</label>

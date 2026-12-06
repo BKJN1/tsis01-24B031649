@@ -20,13 +20,32 @@
       nav.classList.toggle('is-open', open);
     }
 
+    function inMenu(el) {
+      return !!el && (el === button || nav.contains(el));
+    }
+
     function isOpen() {
       return button.getAttribute('aria-expanded') === 'true';
     }
 
     button.addEventListener('click', function () {
-      setOpen(!isOpen());
+      var open = !isOpen();
+      setOpen(open);
+      /* Move focus into the opened panel so keyboard users land on the first link. */
+      if (open) {
+        var first = nav.querySelector('a[href]');
+        if (first) first.focus();
+      }
     });
+
+    /* Close the panel when keyboard focus moves outside both the panel and the button.
+       relatedTarget is null when focus leaves the page or a click lands on a
+       non-focusable element (e.g. Safari does not focus buttons on click): ignore that. */
+    function onFocusOut(e) {
+      if (isOpen() && e.relatedTarget && !inMenu(e.relatedTarget)) setOpen(false);
+    }
+    nav.addEventListener('focusout', onFocusOut);
+    button.addEventListener('focusout', onFocusOut);
 
     nav.addEventListener('click', function (e) {
       if (e.target.closest && e.target.closest('a')) setOpen(false);
@@ -81,10 +100,14 @@
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var MIN_MESSAGE = 10;
   var RECIPIENT = 'arginb6@gmail.com';
+  var MAX_MAILTO = 1800; /* longer mailto: links are cut or ignored by some mail apps */
 
   function initForm() {
     var form = document.getElementById('contact-form');
     if (!form) return;
+    /* The form works only with JavaScript (it builds a mailto: link), so it is
+       hidden in the HTML and shown here; without JS the visible e-mail link remains. */
+    form.removeAttribute('hidden');
 
     var fields = {
       name: form.querySelector('#cf-name'),
@@ -127,6 +150,7 @@
       }
       if (name === 'message' && value.length < MIN_MESSAGE) key = 'form.err.message';
       showError(fields[name], key);
+      if (statusKey === 'form.err.summary' && !form.querySelector('[aria-invalid="true"]')) setStatus(null);
       return !key;
     }
 
@@ -160,6 +184,12 @@
       var href = 'mailto:' + RECIPIENT +
         '?subject=' + encodeURIComponent(tr('form.subject')) +
         '&body=' + encodeURIComponent(body);
+
+      if (href.length > MAX_MAILTO) {
+        setStatus('form.err.tooLong', 'error');
+        fields.message.focus();
+        return;
+      }
 
       setStatus('form.ok', 'ok');
       window.location.href = href;

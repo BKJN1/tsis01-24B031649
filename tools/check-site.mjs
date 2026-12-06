@@ -163,6 +163,19 @@ if (I18N) {
   const kkText = Object.values(I18N.kk || {}).join(' ');
   const kkLetters = [...new Set(kkText.match(/[әғқңөұүіҺһӘҒҚҢӨҰҮІ]/g) || [])];
   report(kkLetters.length >= 3, `i18n.js: Kazakh dictionary uses Kazakh-specific letters (${kkLetters.join('') || 'none'})`);
+
+  // Kazakh values must be translated: long kk values that differ from en should contain Cyrillic
+  // (printed as a warning), and long kk values identical to ru are a FAIL unless they are proper names.
+  const KK_MIN = 12;
+  const KK_PROPER_NAMES = new Set([]); // keys whose kk value may equal ru (proper names only)
+  const noCyr = [], sameAsRu = [];
+  for (const [k, v] of Object.entries(I18N.kk || {})) {
+    if (typeof v !== 'string' || v.length <= KK_MIN) continue;
+    if (v !== (I18N.en || {})[k] && !/[Ѐ-ӿ]/.test(v)) noCyr.push(k);
+    if (v === (I18N.ru || {})[k] && !KK_PROPER_NAMES.has(k)) sameAsRu.push(k);
+  }
+  if (noCyr.length) console.log(`WARN i18n.js: kk values > ${KK_MIN} chars without Cyrillic letters: ${noCyr.join(', ')}`);
+  report(sameAsRu.length === 0, `i18n.js: no kk value > ${KK_MIN} chars identical to ru (${noCyr.length} kk without Cyrillic)`, `same as ru: ${sameAsRu.join(', ')}`);
 }
 
 // ---------- Privacy ----------

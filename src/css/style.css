@@ -15,6 +15,7 @@
   --muted: #535a66;
   --line: #e2e2dd;
   --line-strong: #c9c9c2;
+  --control-border: #8a8f98;  /* 3.1:1 on --bg, 3.3:1 on --surface (WCAG 1.4.11) */
   --accent: #0b5fbf;          /* 5.9:1 on --bg, 6.2:1 on --surface */
   --accent-contrast: #ffffff; /* text on accent buttons */
   --danger: #b3261e;
@@ -44,6 +45,7 @@
     --muted: #a3aab6;
     --line: #262a33;
     --line-strong: #3a404c;
+    --control-border: #6b7280;  /* 4.0:1 on --bg, 3.7:1 on --surface */
     --accent: #6cb4ff;          /* 8.8:1 on --bg */
     --accent-contrast: #0d0f13;
     --danger: #ff8a80;
@@ -101,6 +103,8 @@ button, input, textarea { font: inherit; color: inherit; }
   outline-offset: 3px;
   border-radius: 4px;
 }
+
+[hidden] { display: none !important; }
 
 .visually-hidden {
   position: absolute !important;
@@ -197,7 +201,7 @@ main:focus { outline: none; }
 /* Language switcher — always visible */
 .lang-switch {
   display: inline-flex;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control-border);
   border-radius: 999px;
   padding: 2px;
   background: var(--surface);
@@ -229,7 +233,7 @@ main:focus { outline: none; }
   place-items: center;
   width: 2.5rem;
   height: 2.5rem;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control-border);
   border-radius: 10px;
   background: var(--surface);
   cursor: pointer;
@@ -582,7 +586,7 @@ html:not(.js) .nav-list { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
   width: 100%;
   padding: 0.65rem 0.8rem;
   background: var(--bg);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control-border);
   border-radius: var(--radius-sm);
   transition: border-color var(--t-fast) var(--ease);
 }
