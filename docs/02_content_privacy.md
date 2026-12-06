@@ -70,7 +70,7 @@ External items:
 | False claims | AI adds achievements, numbers or skills | Agent may use only `context-facts.md`; every number ("200+ PRs", "9 vulnerabilities") checked against the CV; course descriptions kept general |
 | Bias in generated text | AI tends to write inflated, salesy wording or one-sided language versions | Plain tone requested; all three versions compared line by line so they say the same thing (see `04_testing.md`) |
 | Wrong or machine-like Kazakh | AI writing Russian words in Kazakh | Line-by-line language review; check script requires Kazakh letters in the kk dictionary; final read-through by the author (a Kazakh and Russian speaker) is recorded in `08_checkpoints.md` |
-| Account security | Hosting and GitHub accounts | Hosting password is never written in the repo, documents or AI prompts; no FTP credentials in any file; the AI agent never typed passwords – the author signed in himself |
+| Account security | Hosting and GitHub accounts | Hosting password is never written in the repo, documents or AI prompts; no FTP credentials in any file; the AI agent never typed passwords – the author signed in personally |
 | Secrets in public repo | Tokens or passwords committed by mistake | Nothing secret is needed by the site; `git log -p` checked before tagging |
 | Spam to the published e-mail | Address visible on the page | Accepted risk; it is a contact address and can be filtered |
 

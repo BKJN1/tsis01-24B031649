@@ -25,7 +25,7 @@ US-03,US,FR-02,"As a mobile visitor I want a usable menu and layout at 375 px so
 US-04,US,FR-05,"As a recruiter I want to see education and experience quickly so that I can judge if the profile fits",high,1
 US-05,US,FR-08,"As a developer I want to open the public project repositories safely so that I can review the code",high,1
 US-06,US,FR-06,"As a visitor I want to see the courses taken so that I understand the learning path",medium,1
-US-07,US,FR-10,"As a visitor I want to contact the author and read a privacy note so that I can reach him and know my data is not tracked",high,2
+US-07,US,FR-10,"As a visitor I want to contact the author and read a privacy note so that I can reach the author and know my data is not tracked",high,2
 US-08,US,FR-02,"As a teacher I want correct markup so that the automated checks pass",high,1
 AC-01,AC,US-01,"Given the home page in English, When I click lang-kk, Then all section text is in Kazakh and <html lang> is kk",high,1
 AC-02,AC,US-01,"Given any language, When I click lang-ru, Then the title, meta description and image alt texts are in Russian and <html lang> is ru",high,1
