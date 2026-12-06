@@ -1,0 +1,30 @@
+PASS 404.html: <meta charset="utf-8">
+PASS 404.html: viewport meta
+PASS 404.html: non-empty <title>
+PASS 404.html: lang attribute on <html>
+PASS 404.html: buttons lang-kk, lang-ru, lang-en
+FAIL 404.html: every <img> has a non-empty alt (1 img) — 1 img without non-empty alt: /img/avatar.svg
+PASS 404.html: target=_blank links have rel="noopener noreferrer" (0 links)
+PASS index.html: <meta charset="utf-8">
+PASS index.html: viewport meta
+PASS index.html: non-empty <title>
+PASS index.html: lang attribute on <html>
+PASS index.html: buttons lang-kk, lang-ru, lang-en
+FAIL index.html: every <img> has a non-empty alt (2 img) — 1 img without non-empty alt: img/avatar.svg
+PASS index.html: target=_blank links have rel="noopener noreferrer" (5 links)
+PASS index.html: exactly one <h1>
+PASS index.html: button data-testid="menu"
+PASS index.html: 8 data-section blocks
+PASS src: no "http://" (except SVG xmlns)
+PASS i18n.js: loads in vm and exposes kk, ru, en dictionaries
+PASS i18n.js: kk, ru, en have identical key sets (kk=115, ru=115, en=115)
+PASS i18n.js: no empty translations
+PASS i18n: every data-i18n / data-i18n-attr key exists in kk, ru, en (109 keys used)
+PASS i18n.js: Kazakh dictionary uses Kazakh-specific letters (қүіәҚғңұөҰӘ)
+PASS privacy: no phone-number-like pattern (+7/8 + 10 digits)
+FAIL privacy: no "GPA" — index.html:316, js/i18n.js:135, js/i18n.js:266, js/i18n.js:397
+PASS privacy: no "IELTS"
+PASS size: total src 85.6 KB < 200 KB (9 files)
+
+3 CHECK(S) FAILED
+exit=1
