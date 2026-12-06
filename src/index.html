@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">Bekezhan Argin — Information Systems student and backend engineer</title>
+  <meta name="description" content="Personal website of Bekezhan Argin: Information Systems student at KBTU and backend engineer at Versola." data-i18n-attr="content:meta.description">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#intro" aria-label="Bekezhan Argin — home" data-i18n-attr="aria-label:a11y.home">
+        <img class="brand-mark" src="img/avatar.svg" alt="" width="32" height="32">
+        <span class="brand-name">Bekezhan Argin</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-i18n-attr="aria-label:a11y.nav">
+        <ul class="nav-list">
+          <li><a href="#education" data-i18n="nav.education">Education</a></li>
+          <li><a href="#subjects" data-i18n="nav.subjects">Courses</a></li>
+          <li><a href="#activities" data-i18n="nav.activities">Activities</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#plans" data-i18n="nav.plans">Plans</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+          <li><a href="#privacy" data-i18n="nav.privacy">Privacy</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-attr="aria-label:a11y.lang">
+          <button type="button" class="lang-btn" data-lang="kk" data-testid="lang-kk" aria-pressed="false">KK<span class="visually-hidden" lang="kk"> Қазақша</span></button>
+          <button type="button" class="lang-btn" data-lang="ru" data-testid="lang-ru" aria-pressed="false">RU<span class="visually-hidden" lang="ru"> Русский</span></button>
+          <button type="button" class="lang-btn" data-lang="en" data-testid="lang-en" aria-pressed="true">EN<span class="visually-hidden" lang="en"> English</span></button>
+        </div>
+        <button type="button" class="menu-toggle" data-testid="menu" aria-expanded="false" aria-controls="site-nav">
+          <span class="menu-icon" aria-hidden="true"></span>
+          <span class="visually-hidden" data-i18n="a11y.menu">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- 1. Intro -->
+    <section class="section hero" id="intro" data-section="intro" aria-labelledby="intro-title">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <img class="avatar" src="img/avatar.svg" width="72" height="72" alt="Monogram BA — avatar of Bekezhan Argin" data-i18n-attr="alt:intro.avatarAlt">
+          <p class="section-label" data-i18n="intro.label">Personal website</p>
+          <h1 id="intro-title">Bekezhan Argin</h1>
+          <p class="hero-role" data-i18n="intro.role">Information Systems student at KBTU · Backend engineer at Versola</p>
+          <p class="hero-summary" data-i18n="intro.summary">I study Information Systems at Kazakh-British Technical University in Almaty and work on Versola, an open-source, self-hosted OAuth 2.1 / OpenID Connect server. I speak Kazakh, Russian and English.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects" data-i18n="intro.ctaProjects">See projects</a>
+            <a class="btn btn-outline" href="#contact" data-i18n="intro.ctaContact">Contact me</a>
+          </div>
+        </div>
+
+        <figure class="terminal">
+          <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+<pre class="terminal-body"><code><span class="t-prompt">$</span> whoami
+bekezhan-argin
+<span class="t-prompt">$</span> cat role.txt
+backend engineer @ versola
+<span class="t-prompt">$</span> cat study.txt
+kbtu · bsc information systems · 2024–2028
+<span class="t-prompt">$</span> ls skills/
+scala(zio)  go  java  python
+typescript  sql  postgresql
+docker  oauth2.1/oidc</code></pre>
+          <figcaption class="terminal-caption" data-i18n="intro.terminalCaption">Quick facts</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Education -->
+    <section class="section" id="education" data-section="education" aria-labelledby="education-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-label"><span class="label-num">01</span> <span data-i18n="edu.label">Education</span></p>
+          <h2 id="education-title" data-i18n="edu.title">Where I study</h2>
+        </header>
+        <div class="grid grid-2">
+          <article class="card reveal">
+            <p class="card-kicker" data-i18n="edu.uni">University</p>
+            <h3 data-i18n="edu.kbtu.name">Kazakh-British Technical University (KBTU), Almaty</h3>
+            <p data-i18n="edu.kbtu.degree">BSc in Information Systems</p>
+            <p class="card-meta" data-i18n="edu.kbtu.years">2024 – 2028 (expected)</p>
+          </article>
+          <article class="card reveal">
+            <p class="card-kicker" data-i18n="edu.school">School</p>
+            <h3 data-i18n="edu.bil.name">Bilim-Innovation Lyceum (BIL), Kokshetau</h3>
+            <p data-i18n="edu.bil.degree">My previous high school</p>
+          </article>
+        </div>
+        <p class="note reveal" data-i18n="edu.languages">Languages I speak: Kazakh, Russian, English.</p>
+      </div>
+    </section>
+
+    <!-- 3. Subjects -->
+    <section class="section" id="subjects" data-section="subjects" aria-labelledby="subjects-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-label"><span class="label-num">02</span> <span data-i18n="subj.label">Learning portfolio</span></p>
+          <h2 id="subjects-title" data-i18n="subj.title">Fall 2026 courses</h2>
+          <p class="section-intro" data-i18n="subj.note">The courses I am taking this semester, with one line about each. Grades are deliberately not shown.</p>
+        </header>
+        <ul class="grid grid-cards" role="list">
+          <li class="card card-sm reveal">
+            <h3 data-i18n="subj.se.name">Software Engineering</h3>
+            <p data-i18n="subj.se.desc">Requirements, design, testing and teamwork across the software development life cycle.</p>
+            <ul class="tags" role="list"><li class="tag">CSCI2208</li></ul>
+          </li>
+          <li class="card card-sm reveal">
+            <h3 data-i18n="subj.bis.name">Basics of Information Systems</h3>
+            <p data-i18n="subj.bis.desc">How information systems support people, processes and organisations.</p>
+          </li>
+          <li class="card card-sm reveal">
+            <h3 data-i18n="subj.fbis.name">Fundamentals of Business for Information Systems</h3>
+            <p data-i18n="subj.fbis.desc">The core business concepts that information systems are built to serve.</p>
+          </li>
+          <li class="card card-sm reveal">
+            <h3 data-i18n="subj.pbi.name">Power BI: business analysis and data visualisation</h3>
+            <p data-i18n="subj.pbi.desc">Preparing and modelling data, then building reports and dashboards in Power BI.</p>
+          </li>
+          <li class="card card-sm reveal">
+            <h3 data-i18n="subj.cyber.name">Cybersecurity Essentials</h3>
+            <p data-i18n="subj.cyber.desc">Common threats, basic defences and secure everyday practices.</p>
+          </li>
+          <li class="card card-sm reveal">
+            <h3 data-i18n="subj.ai.name">AI Fundamentals</h3>
+            <p data-i18n="subj.ai.desc">The basic ideas and methods of artificial intelligence and machine learning.</p>
+          </li>
+          <li class="card card-sm reveal">
+            <h3 data-i18n="subj.ux.name">UX/UI</h3>
+            <p data-i18n="subj.ux.desc">Designing interfaces around user needs, usability and visual clarity.</p>
+          </li>
+          <li class="card card-sm reveal">
+            <h3 data-i18n="subj.abai.name">Abai studies (Абайтану)</h3>
+            <p data-i18n="subj.abai.desc">The life, poetry and philosophical ideas of Abai Kunanbayuly.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. Activities -->
+    <section class="section" id="activities" data-section="activities" aria-labelledby="activities-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-label"><span class="label-num">03</span> <span data-i18n="act.label">Activities</span></p>
+          <h2 id="activities-title" data-i18n="act.title">Work, achievements and hobbies</h2>
+        </header>
+
+        <ul class="stats reveal" role="list">
+          <li class="stat"><span class="stat-value">200+</span> <span class="stat-label" data-i18n="act.stat.prs">merged pull requests</span></li>
+          <li class="stat"><span class="stat-value">9</span> <span class="stat-label" data-i18n="act.stat.vulns">vulnerabilities fixed in authentication flows</span></li>
+          <li class="stat"><span class="stat-value">#1</span> <span class="stat-label" data-i18n="act.stat.hack">place at Nomad Hackathon</span></li>
+        </ul>
+
+        <div class="grid grid-2">
+          <article class="card reveal">
+            <p class="card-kicker" data-i18n="act.tag.work">Work</p>
+            <h3 data-i18n="act.versola.title">Backend Engineer at Versola</h3>
+            <p class="card-meta" data-i18n="act.versola.meta">Since June 2026</p>
+            <p data-i18n="act.versola.text">Joined in June 2026 as an intern and became a core contributor to an open-source, self-hosted OAuth 2.1 / OpenID Connect server. 200+ merged pull requests.</p>
+          </article>
+          <article class="card reveal">
+            <p class="card-kicker" data-i18n="act.tag.security">Security</p>
+            <h3 data-i18n="act.security.title">Security work at Versola</h3>
+            <p data-i18n="act.security.text">Fixed 9 vulnerabilities in authentication flows (26 security pull requests), closed 5 secret leaks and moved service secrets to OpenBao.</p>
+          </article>
+          <article class="card reveal">
+            <p class="card-kicker" data-i18n="act.tag.award">Achievement</p>
+            <h3 data-i18n="act.hackathon.title">1st place, Nomad Hackathon</h3>
+            <p data-i18n="act.hackathon.text">Won first place at Nomad Hackathon.</p>
+          </article>
+          <article class="card reveal">
+            <p class="card-kicker" data-i18n="act.tag.hobby">Hobbies</p>
+            <h3 data-i18n="act.hobbies.title">Outside of work and study</h3>
+            <p data-i18n="act.hobbies.text">Gym and strength training, hackathons and contributing to open source.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Projects -->
+    <section class="section" id="projects" data-section="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-label"><span class="label-num">04</span> <span data-i18n="proj.label">Projects</span></p>
+          <h2 id="projects-title" data-i18n="proj.title">Things I build</h2>
+        </header>
+        <div class="grid grid-2">
+          <article class="card project reveal">
+            <h3>Versola</h3>
+            <p data-i18n="proj.versola.desc">Open-source, self-hosted OAuth 2.1 / OpenID Connect server. I work on it as a backend engineer and core contributor.</p>
+            <ul class="tags" role="list"><li class="tag">OAuth 2.1</li><li class="tag">OpenID Connect</li></ul>
+            <a class="link project-link" href="https://github.com/versolauth/versola" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.link">View on GitHub</span> <span aria-hidden="true">↗</span><span class="visually-hidden" data-i18n="a11y.newTab">(opens in a new tab)</span></a>
+          </article>
+          <article class="card project reveal">
+            <h3>versola-cli</h3>
+            <p data-i18n="proj.cli.desc">Installer, upgrade and backup tool for Versola, written in Go. I am its sole author.</p>
+            <ul class="tags" role="list"><li class="tag">Go</li><li class="tag">CLI</li></ul>
+            <a class="link project-link" href="https://github.com/versolauth/versola-cli" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.link">View on GitHub</span> <span aria-hidden="true">↗</span><span class="visually-hidden" data-i18n="a11y.newTab">(opens in a new tab)</span></a>
+          </article>
+          <article class="card project reveal">
+            <h3>OquCRM</h3>
+            <p data-i18n="proj.oqucrm.desc">CRM with AI for education centres; the interface is available in English, Russian and Kazakh.</p>
+            <ul class="tags" role="list"><li class="tag">Next.js</li><li class="tag">Supabase</li></ul>
+            <a class="link project-link" href="https://github.com/BKJN1/oqucrm" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.link">View on GitHub</span> <span aria-hidden="true">↗</span><span class="visually-hidden" data-i18n="a11y.newTab">(opens in a new tab)</span></a>
+          </article>
+          <article class="card project reveal">
+            <h3>Lovers Gym</h3>
+            <p data-i18n="proj.lovers.desc">Personal workout diary built as a progressive web app (PWA).</p>
+            <ul class="tags" role="list"><li class="tag">React</li><li class="tag">Firebase</li><li class="tag">PWA</li></ul>
+            <p class="badge-private" data-i18n="proj.private">Private repository</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Plans -->
+    <section class="section" id="plans" data-section="plans" aria-labelledby="plans-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-label"><span class="label-num">05</span> <span data-i18n="plans.label">Plans</span></p>
+          <h2 id="plans-title" data-i18n="plans.title">What comes next</h2>
+        </header>
+        <ol class="timeline" role="list">
+          <li class="timeline-item reveal">
+            <p class="timeline-when" data-i18n="plans.now.when">Now · short term</p>
+            <p data-i18n="plans.now.text">Study Information Systems at KBTU and keep working on Versola.</p>
+          </li>
+          <li class="timeline-item reveal">
+            <p class="timeline-when">2028</p>
+            <p data-i18n="plans.degree.text">Finish the BSc in Information Systems at KBTU.</p>
+          </li>
+          <li class="timeline-item reveal">
+            <p class="timeline-when" data-i18n="plans.long.when">Long term</p>
+            <p data-i18n="plans.long.text">Grow as a backend / security engineer working on identity and authentication systems.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. Contact -->
+    <section class="section" id="contact" data-section="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-label"><span class="label-num">06</span> <span data-i18n="contact.label">Contact</span></p>
+          <h2 id="contact-title" data-i18n="contact.title">Get in touch</h2>
+        </header>
+        <div class="grid grid-contact">
+          <div class="reveal">
+            <p class="section-intro" data-i18n="contact.text">The fastest way to reach me is e-mail or LinkedIn. My code is on GitHub.</p>
+            <ul class="contact-list" role="list">
+              <li>
+                <span class="contact-key">GitHub</span>
+                <a class="link" href="https://github.com/BKJN1" target="_blank" rel="noopener noreferrer">github.com/BKJN1<span class="visually-hidden" data-i18n="a11y.newTab">(opens in a new tab)</span></a>
+              </li>
+              <li>
+                <span class="contact-key">LinkedIn</span>
+                <a class="link" href="https://www.linkedin.com/in/bekezhan-argin-83537b327" target="_blank" rel="noopener noreferrer">bekezhan-argin<span class="visually-hidden" data-i18n="a11y.newTab">(opens in a new tab)</span></a>
+              </li>
+              <li>
+                <span class="contact-key" data-i18n="contact.emailLabel">E-mail</span>
+                <a class="link" href="mailto:arginb6@gmail.com">arginb6@gmail.com</a>
+              </li>
+            </ul>
+          </div>
+
+          <form class="card contact-form reveal" id="contact-form" novalidate aria-labelledby="form-title">
+            <h3 id="form-title" data-i18n="form.title">Write a message</h3>
+            <div class="field">
+              <label for="cf-name" data-i18n="form.name">Name</label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="cf-name-error">
+              <p class="field-error" id="cf-name-error"></p>
+            </div>
+            <div class="field">
+              <label for="cf-email" data-i18n="form.email">E-mail</label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="cf-email-error">
+              <p class="field-error" id="cf-email-error"></p>
+            </div>
+            <div class="field">
+              <label for="cf-message" data-i18n="form.message">Message</label>
+              <textarea id="cf-message" name="message" rows="5" maxlength="2000" required aria-describedby="cf-message-error"></textarea>
+              <p class="field-error" id="cf-message-error"></p>
+            </div>
+            <button type="submit" class="btn btn-primary" data-i18n="form.submit">Open e-mail app</button>
+            <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+            <p class="form-note" data-i18n="form.note">Nothing is sent to a server: the form only opens your own e-mail app with a ready message.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Privacy -->
+    <section class="section" id="privacy" data-section="privacy" aria-labelledby="privacy-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-label"><span class="label-num">07</span> <span data-i18n="privacy.label">Privacy</span></p>
+          <h2 id="privacy-title" data-i18n="privacy.title">Privacy statement</h2>
+        </header>
+        <div class="prose reveal">
+          <p data-i18n="privacy.p1">This website uses no cookies, no analytics and no third-party trackers. It loads no external fonts or scripts.</p>
+          <p data-i18n="privacy.p2">The only thing stored is your language choice, kept in your browser's localStorage under the key “lang”. You can clear it at any time in your browser settings.</p>
+          <p data-i18n="privacy.p3">The contact form sends nothing to a server: it only opens your own e-mail app.</p>
+          <p data-i18n="privacy.p4">Deliberately left out: phone number, home address, student ID, grades and GPA, test scores, documents and certificates, private photos and photos of other people.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Bekezhan Argin · <span data-i18n="footer.made">Built with plain HTML, CSS and JavaScript.</span></p>
+      <p class="footer-links">
+        <a class="link" href="#privacy" data-i18n="nav.privacy">Privacy</a>
+        <a class="link" href="#intro" data-i18n="footer.top">Back to top</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

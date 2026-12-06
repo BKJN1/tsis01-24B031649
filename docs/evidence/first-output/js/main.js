@@ -1,0 +1,183 @@
+/*
+ * main.js — mobile menu, scroll reveal and contact form validation.
+ * Depends on window.i18n from i18n.js (loaded earlier in <head>).
+ */
+(function () {
+  'use strict';
+
+  function tr(key) {
+    return (window.i18n && window.i18n.t(key)) || '';
+  }
+
+  /* ---------- Mobile menu ---------- */
+  function initMenu() {
+    var button = document.querySelector('[data-testid="menu"]');
+    var nav = document.getElementById('site-nav');
+    if (!button || !nav) return;
+
+    function setOpen(open) {
+      button.setAttribute('aria-expanded', open ? 'true' : 'false');
+      nav.classList.toggle('is-open', open);
+      document.body.classList.toggle('menu-open', open);
+    }
+
+    function isOpen() {
+      return button.getAttribute('aria-expanded') === 'true';
+    }
+
+    button.addEventListener('click', function () {
+      setOpen(!isOpen());
+    });
+
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+
+    /* Close the panel when the layout switches to the desktop navigation. */
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(min-width: 64em)');
+      var onChange = function () { if (mq.matches) setOpen(false); };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    }
+  }
+
+  /* ---------- Fade-up reveal on scroll ---------- */
+  function initReveal() {
+    var items = document.querySelectorAll('.reveal');
+    if (!items.length) return;
+
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !('IntersectionObserver' in window)) {
+      for (var i = 0; i < items.length; i++) items[i].classList.add('is-visible');
+      return;
+    }
+
+    document.documentElement.classList.add('reveal-ready');
+    var observer = new IntersectionObserver(function (entries) {
+      for (var j = 0; j < entries.length; j++) {
+        if (entries[j].isIntersecting) {
+          entries[j].target.classList.add('is-visible');
+          observer.unobserve(entries[j].target);
+        }
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+    for (var k = 0; k < items.length; k++) observer.observe(items[k]);
+  }
+
+  /* ---------- Contact form ---------- */
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var MIN_MESSAGE = 10;
+  var RECIPIENT = 'arginb6@gmail.com';
+
+  function initForm() {
+    var form = document.getElementById('contact-form');
+    if (!form) return;
+
+    var fields = {
+      name: form.querySelector('#cf-name'),
+      email: form.querySelector('#cf-email'),
+      message: form.querySelector('#cf-message')
+    };
+    var status = form.querySelector('#cf-status');
+    var statusKey = null;
+
+    function errorEl(input) {
+      return document.getElementById(input.id + '-error');
+    }
+
+    function showError(input, key) {
+      var el = errorEl(input);
+      if (key) {
+        input.setAttribute('aria-invalid', 'true');
+        el.setAttribute('data-error-key', key);
+        el.textContent = tr(key);
+      } else {
+        input.removeAttribute('aria-invalid');
+        el.removeAttribute('data-error-key');
+        el.textContent = '';
+      }
+    }
+
+    function setStatus(key, kind) {
+      statusKey = key;
+      status.textContent = key ? tr(key) : '';
+      status.className = 'form-status' + (kind ? ' is-' + kind : '');
+    }
+
+    function validateField(name) {
+      var value = fields[name].value.trim();
+      var key = null;
+      if (name === 'name' && !value) key = 'form.err.name';
+      if (name === 'email') {
+        if (!value) key = 'form.err.emailEmpty';
+        else if (!EMAIL_RE.test(value)) key = 'form.err.emailInvalid';
+      }
+      if (name === 'message' && value.length < MIN_MESSAGE) key = 'form.err.message';
+      showError(fields[name], key);
+      return !key;
+    }
+
+    /* Re-validate a field on blur once it has been touched, and clear errors while typing. */
+    Object.keys(fields).forEach(function (name) {
+      fields[name].addEventListener('blur', function () {
+        if (fields[name].value.trim() || fields[name].hasAttribute('aria-invalid')) validateField(name);
+      });
+      fields[name].addEventListener('input', function () {
+        if (fields[name].hasAttribute('aria-invalid')) validateField(name);
+      });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var firstInvalid = null;
+      ['name', 'email', 'message'].forEach(function (name) {
+        if (!validateField(name) && !firstInvalid) firstInvalid = fields[name];
+      });
+
+      if (firstInvalid) {
+        setStatus('form.err.summary', 'error');
+        firstInvalid.focus();
+        return;
+      }
+
+      var name = fields.name.value.trim();
+      var email = fields.email.value.trim();
+      var message = fields.message.value.trim();
+      var body = message + '\n\n— ' + name + ' <' + email + '>';
+      var href = 'mailto:' + RECIPIENT +
+        '?subject=' + encodeURIComponent(tr('form.subject')) +
+        '&body=' + encodeURIComponent(body);
+
+      setStatus('form.ok', 'ok');
+      window.location.href = href;
+    });
+
+    /* Keep visible messages in the current language after a switch. */
+    document.addEventListener('i18n:change', function () {
+      var errs = form.querySelectorAll('[data-error-key]');
+      for (var i = 0; i < errs.length; i++) errs[i].textContent = tr(errs[i].getAttribute('data-error-key'));
+      if (statusKey) status.textContent = tr(statusKey);
+    });
+  }
+
+  function init() {
+    initMenu();
+    initReveal();
+    initForm();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

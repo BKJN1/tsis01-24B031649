@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="BA monogram">
+  <title>BA monogram</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16263d"/>
+      <stop offset="1" stop-color="#0b1220"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect x="1" y="1" width="126" height="126" rx="27" fill="none" stroke="#6cb4ff" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- B -->
+  <path d="M26 38h18c9 0 15 5 15 12.5 0 4.6-2.3 8-6 9.7 4.9 1.5 8 5.4 8 10.6C61 79 54.6 90 44.5 90H26z
+           M36 47v12h7.5c3.6 0 5.8-2.3 5.8-6s-2.2-6-5.8-6z
+           M36 67v14h8.4c4.2 0 6.7-2.6 6.7-7s-2.5-7-6.7-7z" fill="#e8eaee" fill-rule="evenodd"/>
+  <!-- A -->
+  <path d="M83 38h10l17 52H99.4l-3.4-11H80l-3.4 11H66z M82.7 70h10.6L88 52.4z" fill="#6cb4ff" fill-rule="evenodd"/>
+</svg>
