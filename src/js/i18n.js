@@ -20,6 +20,7 @@
 
       'a11y.skip': 'Skip to main content',
       'a11y.home': 'Bekezhan Argin — home',
+      'a11y.logoAlt': 'BA monogram',
       'a11y.nav': 'Main navigation',
       'a11y.lang': 'Choose language',
       'a11y.menu': 'Menu',
@@ -129,10 +130,10 @@
 
       'privacy.label': 'Privacy',
       'privacy.title': 'Privacy statement',
-      'privacy.p1': 'This website uses no cookies, no analytics and no third-party trackers. It loads no external fonts or scripts.',
+      'privacy.p1': 'This website sets no cookies and uses no analytics or trackers. The hosting provider may set a technical security cookie that the site does not read. The site loads no external fonts or scripts.',
       'privacy.p2': "The only thing stored is your language choice, kept in your browser's localStorage under the key “lang”. You can clear it at any time in your browser settings.",
       'privacy.p3': 'The contact form sends nothing to a server: it only opens your own e-mail app.',
-      'privacy.p4': 'Deliberately left out: phone number, home address, student ID, grades and GPA, test scores, documents and certificates, private photos and photos of other people.',
+      'privacy.p4': 'Deliberately left out: phone number, home address, student ID, grades and grade averages, test scores, documents and certificates, private photos and photos of other people.',
 
       'footer.made': 'Built with plain HTML, CSS and JavaScript.',
       'footer.top': 'Back to top',
@@ -151,6 +152,7 @@
 
       'a11y.skip': 'Перейти к основному содержанию',
       'a11y.home': 'Bekezhan Argin — главная',
+      'a11y.logoAlt': 'Монограмма BA',
       'a11y.nav': 'Основная навигация',
       'a11y.lang': 'Выбор языка',
       'a11y.menu': 'Меню',
@@ -260,10 +262,10 @@
 
       'privacy.label': 'Приватность',
       'privacy.title': 'Политика конфиденциальности',
-      'privacy.p1': 'Этот сайт не использует cookie, аналитику и сторонние трекеры. Внешние шрифты и скрипты не загружаются.',
+      'privacy.p1': 'Этот сайт не устанавливает cookie и не использует аналитику и трекеры. Хостинг-провайдер может установить технический cookie для защиты, который сайт не читает. Внешние шрифты и скрипты не загружаются.',
       'privacy.p2': 'Сохраняется только выбранный вами язык — в localStorage вашего браузера под ключом «lang». Его можно удалить в любой момент в настройках браузера.',
       'privacy.p3': 'Контактная форма ничего не отправляет на сервер: она только открывает ваше почтовое приложение.',
-      'privacy.p4': 'Намеренно не публикуются: номер телефона, домашний адрес, студенческий ID, оценки и GPA, результаты экзаменов, документы и сертификаты, личные фотографии и фотографии других людей.',
+      'privacy.p4': 'Намеренно не публикуются: номер телефона, домашний адрес, студенческий ID, оценки и средний балл, результаты экзаменов, документы и сертификаты, личные фотографии и фотографии других людей.',
 
       'footer.made': 'Сделано на чистых HTML, CSS и JavaScript.',
       'footer.top': 'Наверх',
@@ -282,6 +284,7 @@
 
       'a11y.skip': 'Негізгі мазмұнға өту',
       'a11y.home': 'Bekezhan Argin — басты бет',
+      'a11y.logoAlt': 'BA монограммасы',
       'a11y.nav': 'Негізгі навигация',
       'a11y.lang': 'Тілді таңдау',
       'a11y.menu': 'Мәзір',
@@ -391,10 +394,10 @@
 
       'privacy.label': 'Құпиялық',
       'privacy.title': 'Құпиялық туралы мәлімдеме',
-      'privacy.p1': 'Бұл сайт cookie файлдарын, аналитиканы және үшінші тарап трекерлерін қолданбайды. Сыртқы қаріптер мен скрипттер жүктелмейді.',
+      'privacy.p1': 'Бұл сайт cookie файлдарын орнатпайды, аналитика мен трекерлерді қолданбайды. Хостинг провайдері қорғауға арналған техникалық cookie орнатуы мүмкін, бірақ сайт оны оқымайды. Сыртқы қаріптер мен скрипттер жүктелмейді.',
       'privacy.p2': 'Сақталатын жалғыз нәрсе — өзіңіз таңдаған тіл. Ол браузеріңіздің localStorage жадында «lang» кілтімен сақталады, оны браузер баптауларынан кез келген уақытта өшіре аласыз.',
       'privacy.p3': 'Байланыс формасы серверге ештеңе жібермейді: ол тек өз пошта қосымшаңызды ашады.',
-      'privacy.p4': 'Әдейі жарияланбайтын деректер: телефон нөмірі, үй мекенжайы, студенттік ID, бағалар мен GPA, емтихан нәтижелері, құжаттар мен сертификаттар, жеке фотосуреттер және басқа адамдардың фотосуреттері.',
+      'privacy.p4': 'Әдейі жарияланбайтын деректер: телефон нөмірі, үй мекенжайы, студенттік ID, бағалар мен орташа балл, емтихан нәтижелері, құжаттар мен сертификаттар, жеке фотосуреттер және басқа адамдардың фотосуреттері.',
 
       'footer.made': 'Таза HTML, CSS және JavaScript-пен жасалған.',
       'footer.top': 'Жоғарыға',
@@ -500,17 +503,19 @@
    * Switch the whole page to the given language.
    * options.persist === false → do not touch localStorage or the URL
    * (used on the first load when the language only came from the browser setting).
+   * options.save === false → update the URL but do not write localStorage
+   * (used on the first load so a shared ?lang= link does not overwrite a saved choice).
+   * A click on a language button passes no options, so it always saves.
    */
   function setLanguage(lang, options) {
     if (!isSupported(lang)) lang = DEFAULT_LANG;
     var persist = !(options && options.persist === false);
+    var save = persist && !(options && options.save === false);
     current = lang;
     document.documentElement.setAttribute('lang', lang);
     applyTexts(lang);
-    if (persist) {
-      writeStorage(lang);
-      updateUrl(lang);
-    }
+    if (save) writeStorage(lang);
+    if (persist) updateUrl(lang);
     var evt;
     try {
       evt = new CustomEvent('i18n:change', { detail: { lang: lang } });
@@ -526,9 +531,11 @@
     var q = fromQuery();
     var stored = readStorage();
     var lang = detectLanguage();
-    /* Persist only when the visitor chose it (button, ?lang= link or earlier choice). */
+    /* FR-04: ?lang= wins for display, but it is saved only when there is no saved
+       choice yet; a saved choice is never overwritten by a shared link. */
     var explicit = isSupported(q) || isSupported(stored);
-    setLanguage(lang, { persist: explicit });
+    var save = isSupported(q) && !isSupported(stored);
+    setLanguage(lang, { persist: explicit, save: save });
 
     var buttons = document.querySelectorAll('[data-lang]');
     for (var i = 0; i < buttons.length; i++) {
