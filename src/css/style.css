@@ -636,15 +636,17 @@ html:not(.js) .nav-list { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
 .site-footer .link:hover,
 .site-footer .link:focus-visible { color: var(--accent); }
 
-/* ---------- Reveal (only once main.js has started) ---------- */
+/* ---------- Reveal (only once main.js has started) ----------
+   Hiding is instant (no transition on the hidden state), so elements that were
+   already laid out never fade out; only the change to .is-visible animates. */
 .reveal-ready .reveal {
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease);
 }
 .reveal-ready .reveal.is-visible {
   opacity: 1;
   transform: none;
+  transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease);
 }
 .reveal-ready .card.reveal.is-visible {
   transition: opacity var(--t-slow) var(--ease), transform var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);

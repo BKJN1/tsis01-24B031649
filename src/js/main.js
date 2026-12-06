@@ -49,16 +49,40 @@
     }
   }
 
-  /* ---------- Fade-up reveal on scroll ---------- */
+  /* ---------- Fade-up reveal on scroll ----------
+   * Content must never depend on scrolling to become visible (screenshots,
+   * printing, checkers that do not scroll). So:
+   *  - elements already on the first screen at load are shown at once (no animation);
+   *  - only elements below the fold are animated when they scroll into view;
+   *  - without IntersectionObserver, with reduced motion and before printing
+   *    everything is shown immediately;
+   *  - a safety timeout shows everything after REVEAL_TIMEOUT ms anyway
+   *    (1 s + the 0.6 s fade = fully visible by ~1.6 s after start).
+   */
+  var REVEAL_TIMEOUT = 1000;
+
   function initReveal() {
     var items = document.querySelectorAll('.reveal');
     if (!items.length) return;
 
+    function showAll() {
+      for (var i = 0; i < items.length; i++) items[i].classList.add('is-visible');
+    }
+
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced || !('IntersectionObserver' in window)) {
-      for (var i = 0; i < items.length; i++) items[i].classList.add('is-visible');
+      showAll();
       return;
     }
+
+    /* Mark above-the-fold elements visible before hiding anything. */
+    var fold = window.innerHeight || document.documentElement.clientHeight;
+    var pending = [];
+    for (var a = 0; a < items.length; a++) {
+      if (items[a].getBoundingClientRect().top < fold) items[a].classList.add('is-visible');
+      else pending.push(items[a]);
+    }
+    if (!pending.length) return;
 
     document.documentElement.classList.add('reveal-ready');
     var observer = new IntersectionObserver(function (entries) {
@@ -70,7 +94,14 @@
       }
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
 
-    for (var k = 0; k < items.length; k++) observer.observe(items[k]);
+    for (var k = 0; k < pending.length; k++) observer.observe(pending[k]);
+
+    function finish() {
+      observer.disconnect();
+      showAll();
+    }
+    window.setTimeout(finish, REVEAL_TIMEOUT);
+    window.addEventListener('beforeprint', finish);
   }
 
   /* ---------- Contact form ---------- */
