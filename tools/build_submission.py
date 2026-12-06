@@ -114,10 +114,13 @@ def build_report(sub: dict) -> None:
             parts.append(f"<h3>{table}</h3>" + csv_table(DOCS / table))
         parts.append("</div>")
     # diagram sources appended as an appendix so the report contains the models themselves
-    diag = ["<div class='chapter'><h1>Appendix – diagram sources</h1>"]
+    diag = ["<div class='chapter'><h1>Appendix – diagrams (rendered and source)</h1>"]
     for p in sorted((DOCS / "diagrams").glob("*")):
         if p.suffix in {".mmd", ".puml"}:
-            diag.append(f"<h3>{p.name}</h3><pre><code>{html.escape(p.read_text(encoding='utf-8'))}</code></pre>")
+            svg = p.with_suffix(".svg")
+            img = f"<img src='{svg.as_uri()}' style='max-height:200mm;border:0'>" if svg.exists() else ""
+            diag.append(f"<div class='chapter'><h3>{p.name}</h3>{img}"
+                        f"<pre><code>{html.escape(p.read_text(encoding='utf-8'))}</code></pre></div>")
     diag.append("</div>")
     parts += diag
     # screenshots used as test and launch evidence

@@ -16,7 +16,7 @@
 | Language switching | Sequence (Mermaid) | `docs/diagrams/sequence-language-switch.mmd` |
 | Static site structure | Component (Mermaid) | `docs/diagrams/components.mmd` |
 
-The sources are editable text; render them at https://mermaid.live or https://www.plantuml.com.
+The sources are editable text; rendered SVG copies (made with https://kroki.io) are next to them in `docs/diagrams/*.svg` and in the report appendix.
 
 ## Architecture and page structure
 
