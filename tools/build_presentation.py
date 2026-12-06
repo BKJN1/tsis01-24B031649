@@ -33,7 +33,7 @@ def rows(name: str) -> list[dict]:
 
 
 def git(*args: str) -> str:
-    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8").stdout.strip()
 
 
 def add_text(slide, x, y, w, h, text, size=18, bold=False, color=INK, font="Segoe UI", align=PP_ALIGN.LEFT):
@@ -89,7 +89,7 @@ def main() -> None:
     count = {t: sum(1 for r in req if r["type"] == t) for t in ("FR", "NFR", "US", "AC")}
     passed = sum(1 for t in tests if t["result"] == "PASS")
     commits = git("rev-list", "--count", "HEAD")
-    run = subprocess.run(["node", "tools/check-site.mjs"], cwd=ROOT, capture_output=True, text=True).stdout
+    run = subprocess.run(["node", "tools/check-site.mjs"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8").stdout
     checks = sum(1 for l in run.splitlines() if l.startswith(("PASS", "FAIL")))
     exchanges = len(list((ROOT / "ai").glob("exchange-*.md")))
 
