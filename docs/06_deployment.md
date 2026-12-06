@@ -57,13 +57,13 @@ GitHub Pages mirror (2026-12-06), Claude desktop browser pane:
 | Menu opens, links and language buttons visible | PASS |
 | Form validation messages in Russian | PASS |
 | Console errors | none |
-| Unknown URL → our 404 text (unstyled on this mirror, see limitations) | PASS |
+| Unknown URL → our styled 404 page with working links (after the CI path rewrite, Q-01) | PASS |
 
 InfinityFree: INFINITYFREE_CHECKS
 
 ## Hosting limitations
 
 - GitHub Pages ignores `.htaccess`: the mirror sends no Content-Security-Policy or other
-  security headers, and `404.html` (which uses root paths) loads without CSS because the
-  mirror lives in a sub-folder. The graded host is InfinityFree, where both work.
+  security headers. Its `404.html` copy gets the `/tsis01-24B031649/` prefix in CI so links and
+  assets work in the sub-folder. The graded host is InfinityFree.
 - InfinityFree free plan: INFINITYFREE_LIMITS

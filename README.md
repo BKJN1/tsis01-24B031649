@@ -56,7 +56,7 @@ tools/check-site.mjs automated static checks
 docs/                requirements, privacy, design, testing, review, deployment, reflection
 docs/diagrams/       Mermaid / PlantUML sources, sitemap, wireframes
 docs/evidence/       initial prompt, first AI output, screenshots
-ai/                  AI exchanges 01–07 (exact prompts and complete responses)
+ai/                  AI exchanges 01–08 (exact prompts and complete responses)
 submission/          report, AI evidence, demo file, presentation
 ```
 

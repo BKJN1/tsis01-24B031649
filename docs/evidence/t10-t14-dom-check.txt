@@ -1,0 +1,21 @@
+DOM check on the deployed HTTPS mirror, run in the Claude desktop browser pane (Chromium)
+URL: https://bkjn1.github.io/tsis01-24B031649/?lang=en
+Date: 2026-12-06T04:26:07Z
+html lang: en
+
+T-10/T-11 project links (href | target | rel):
+  https://github.com/versolauth/versola | _blank | noopener noreferrer
+  https://github.com/versolauth/versola-cli | _blank | noopener noreferrer
+  https://github.com/BKJN1/oqucrm | _blank | noopener noreferrer
+  https://github.com/BKJN1/lovers-gym | _blank | noopener noreferrer
+
+T-12 course cards: 8
+
+T-13 contact links:
+  https://github.com/BKJN1
+  https://www.linkedin.com/in/bekezhan-argin-83537b327
+  mailto:arginb6@gmail.com
+  phone-like pattern in page text: false
+
+T-14 privacy section text:
+  07 PRIVACY Privacy statement This website sets no cookies and uses no analytics or trackers. The hosting provider may set a technical security cookie that the site does not read. The site loads no external fonts or scripts. The only thing stored is your language choice, kept in your browser's localStorage under the key "lang". You can clear it at any time in your browser settings. The contact form sends nothing to a server: it only opens your own e-mail app. Deliberately left out: phone number, home address, student ID, grades and grade averages, test scores, documents and certificates, private photos and photos of other people.

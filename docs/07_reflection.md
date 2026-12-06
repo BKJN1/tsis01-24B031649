@@ -43,8 +43,8 @@ wording differences change meaning, such as "the Versola project's engineer" ver
   Firefox and Safari were not available.
 - The site is translated in the browser, so search engines and visitors without JavaScript
   see English only.
-- The GitHub Pages mirror does not apply `.htaccess`, so it has no security headers and its
-  404 page is unstyled; InfinityFree is the main host.
+- The GitHub Pages mirror does not apply `.htaccess`, so it sends no security headers;
+  InfinityFree is the main host.
 - The contact form depends on the visitor having an e-mail app.
 - The course descriptions are short general summaries, not quotes from the syllabi.
 

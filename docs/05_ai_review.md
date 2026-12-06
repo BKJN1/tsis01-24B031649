@@ -30,6 +30,7 @@ committed as `d3dc7c3`.
 | 05 | refactoring | timer-free reveal, dead code removed | `ai/exchange-05.md` |
 | 06 | review | 13 findings R-01…R-13 | `ai/exchange-06.md` |
 | 07 | review follow-up | implemented my decisions on R-01…R-13 | `ai/exchange-07.md` |
+| 08 | debugging (QA round) | implemented my decisions on Q-01…Q-12 | `ai/exchange-08.md` |
 
 ## Review findings
 
@@ -54,8 +55,33 @@ the CSS values.
 | R-12 | Translation fixes: kk "Құпиялылық", vulnerability / hackathon labels, "Versola-да backend-инженер"; ru "Деятельность", "пул-реквестов", "Заявление о конфиденциальности", plans wording | accepted | Checked each line against the English text; the new wording is more natural and consistent | `d3dc7c3`, `src/js/i18n.js`; T-02, T-03 |
 | R-13 | E-mail hard-coded in 3 places; compare headers in the checker; stronger Kazakh check | corrected | E-mail constant rejected (one address, changing it is a 3-line search-and-replace; a template placeholder adds code for no visitor benefit). Header comparison rejected (the refactoring pass already confirmed both headers match). The stronger Kazakh check was accepted and added | `d3dc7c3`, `tools/check-site.mjs` (kk-vs-ru check) |
 
-Summary: 8 accepted (R-01, R-03, R-04, R-07, R-08, R-10, R-11, R-12), 3 corrected (R-02, R-06,
-R-13), 2 rejected (R-05, R-09).
+Summary of round 1: 8 accepted (R-01, R-03, R-04, R-07, R-08, R-10, R-11, R-12), 3 corrected (R-02, R-06,
+R-13), 2 rejected (R-05, R-09). R-05 was later fixed differently after the QA round confirmed the
+broken mirror 404 page (Q-01).
+
+## Second review round: fresh QA of the deployed mirror
+
+A separate agent with no access to the earlier conversation tested
+https://bkjn1.github.io/tsis01-24B031649/ at 1366, 768 and 375 px in kk, ru and en, in dark and
+light themes. Its findings Q-01…Q-12 and my decisions (implemented in `ai/exchange-08.md`,
+commit `3a21748`):
+
+| ID | Suggestion | Decision | Reason | Evidence (commit, file, test) |
+| --- | --- | --- | --- | --- |
+| Q-01 | 404 page broken on the mirror (root paths) | accepted | Real broken links and missing files on a platform we publish | `3a21748`, `.github/workflows/pages.yml` rewrites paths in the CI copy only; T-19 |
+| Q-02 | Mailto limit rejects Kazakh/Russian messages over ~260 characters | corrected | Raising the limit would bring back R-02; instead long messages are copied to the clipboard and a short mailto opens | `3a21748`, `src/js/main.js`, keys `form.copied`, `form.pasteBody`; T-23 |
+| Q-03 | Remove the host-cookie sentence (mirror sets no cookie) | rejected | The sentence is about InfinityFree, the main host; checked there during deployment | `docs/06_deployment.md` |
+| Q-04 | Project links not aligned to card bottoms | accepted | A CSS rule overrode `margin-top:auto` | `3a21748`, `src/css/style.css`; T-24 |
+| Q-05 | Red invalid border lost on hover/focus | accepted | Error state must stay visible | `3a21748`, `src/css/style.css`; T-24 |
+| Q-06 | Contact values misaligned in Kazakh; "e-mail" vs "электрондық пошта" | accepted | Layout and terminology | `3a21748`, grid in `style.css`, kk `contact.text`; T-24 |
+| Q-07 | "Backend-инженер", "пул-реквестов", "2024–2028 (exp.)" break at the hyphen | accepted | Reading quality | `3a21748`, U+2011 in `i18n.js`, `.nowrap`; T-24 |
+| Q-08 | Only one course has a code tag; descriptions not in the facts file | corrected | Kept the real code CSCI2208; the note now says the lines are short topic summaries | `3a21748`, `subj.note` |
+| Q-09 | Wording: kk hobbies repetition, ru anglicisms, ru "Приватность" vs heading, mixed UK/US spelling; kk hackathon label | corrected | All accepted except the hackathon label (the first reviewer had asked for the opposite wording) | `3a21748`, `src/js/i18n.js` |
+| Q-10 | Stats band repeats the cards below | rejected | Design choice: the band gives recruiters the numbers at a glance; the cards give the context | — |
+| Q-11 | "Things I build" overclaims for Versola | accepted | I contribute to Versola, I did not build it alone | `3a21748`, `proj.title` |
+| Q-12 | Empty space under the contact links on desktop | accepted | Visual balance | `3a21748`, `.contact-info` sticky ≥ 896 px |
+
+Second-round summary: 8 accepted, 2 corrected, 2 rejected.
 
 ## Earlier AI suggestions that I corrected or rejected
 

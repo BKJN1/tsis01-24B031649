@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All executed tests with expected and actual results are in `docs/tests.csv` (22 tests,
+All executed tests with expected and actual results are in `docs/tests.csv` (24 tests,
 every AC-01…AC-15 covered at least once). This document explains how they were run and what
 was found.
 
@@ -17,16 +17,17 @@ was found.
 | AC-07 | US-04 → FR-01 | T-08 | PASS |
 | AC-08 | US-04 → FR-05 | T-09 | PASS |
 | AC-09 | US-05 → FR-08 | T-10 | PASS |
-| AC-10 | US-05 → FR-08 | T-11 | PASS |
+| AC-10 | US-05 → FR-08 | T-11 | PASS (after Lovers Gym link fix) |
 | AC-11 | US-06 → FR-06 | T-12 | PASS |
 | AC-12 | US-07 → FR-10 | T-13 | PASS |
 | AC-13 | US-07 → FR-11 | T-14 | PASS (after fix D-05) |
 | AC-14 | US-08 → FR-02, NFR-03, NFR-08 | T-16 | PASS (after fixes D-01, D-02) |
-| AC-15 | US-07 → FR-10 | T-15 | PASS (after fix R-10) |
+| AC-15 | US-07 → FR-10 | T-15, T-23 | PASS (after fixes R-10, Q-02) |
 | — | NFR-05 security | T-17, T-20 | PASS |
 | — | error handling | T-18, T-19 | PASS |
 | — | NFR-08 compatibility | T-21 | PASS (Chromium-based browsers only) |
 | — | NFR-03 accessibility | T-22 | PASS (after fixes R-03, R-04, R-08) |
+| — | visual quality | T-24 | PASS (after fixes Q-04 … Q-07) |
 
 ## Automated checks
 
@@ -43,6 +44,7 @@ phone-number pattern, no "GPA" / "IELTS", total size under 200 KB.
 | 2 | after debugging | ALL CHECKS PASSED | `docs/evidence/check-run-2.txt` |
 | 3 | after refactoring | ALL CHECKS PASSED | `docs/evidence/check-run-3.txt` |
 | 4 | after review fixes (+1 new check) | ALL CHECKS PASSED | `docs/evidence/check-run-4.txt` |
+| 5 | after the QA round | ALL CHECKS PASSED | `docs/evidence/check-run-5.txt` |
 
 The same script runs in GitHub Actions on every push (`.github/workflows/pages.yml`); the
 mirror is only published when it passes.
@@ -79,6 +81,7 @@ problems found, fixes made.
 | D-03 | my screenshot at 1366×850 | Scroll-reveal left sections invisible until scrolled (screenshots, print, non-scrolling checkers) | First a timeout (`64b4225`), then a timer-free animation that never hides content (`2159157`) | `64b4225`, `2159157` |
 | D-04 | UI test (T-05) | A shared `?lang=` link overwrote a returning visitor's saved language | `?lang=` shown but only saved if nothing was saved before | `f4776b0` |
 | D-05 | my review of the hosting | Privacy text claimed "no cookies" although the free host may set a security cookie | Wording: the site sets no cookies; the host may set a technical one | `f4776b0` |
+| Q-01…Q-12 | fresh QA of the deployed mirror | Broken mirror 404 page, long Cyrillic messages refused, alignment, error border, line breaks, wording, Lovers Gym shown as private although public | See `docs/05_ai_review.md` (second round) | `3a21748` |
 | R-01…R-12 | agentic review | Form without JS, menu focus order, border contrast, mailto length, CSP, language of parts, link names, status message, unsupported claims, translation wording | See `docs/05_ai_review.md` | `d3dc7c3` |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup

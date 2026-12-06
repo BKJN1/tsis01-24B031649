@@ -5,5 +5,5 @@ Known limitations:
 - Translation happens in the browser: without JavaScript the page is shown in English only.
 - Tested only in Chromium-based browsers (Claude desktop browser pane, Microsoft Edge); Firefox and Safari not tested.
 - The contact form opens the visitor's e-mail app (mailto); nothing is sent without an e-mail client.
-- Mirror https://bkjn1.github.io/tsis01-24B031649/ has no security headers and an unstyled 404 page; InfinityFree is the main host.
+- Mirror https://bkjn1.github.io/tsis01-24B031649/ ignores .htaccess, so it sends no security headers; InfinityFree is the main host.
 - Course descriptions are short general summaries, not quotes from the syllabi.
