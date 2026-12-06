@@ -4,7 +4,7 @@
 
 | Platform | Role | URL | HTTPS |
 | --- | --- | --- | --- |
-| InfinityFree (free plan, free subdomain) | Main host required by the brief | INFINITYFREE_URL | INFINITYFREE_HTTPS |
+| InfinityFree (free plan, free subdomain `24b031649.page.gd`) | Main host required by the brief | https://24b031649.page.gd/ | Yes – free certificate active; `http://` opened as `https://` in the browser |
 | GitHub Pages | Mirror of `src/`, published by GitHub Actions after the check script passes; used for early deployed-site tests | https://bkjn1.github.io/tsis01-24B031649/ | Yes – enforced; `http://` returns 301 to `https://` |
 | GitHub | Source repository | https://github.com/BKJN1/tsis01-24B031649 | Yes |
 
@@ -12,7 +12,7 @@ No hosting, domain or subscription was bought.
 
 ## Public URL
 
-Main: INFINITYFREE_URL
+Main: https://24b031649.page.gd/
 
 ## Release tag
 
@@ -20,7 +20,7 @@ Main: INFINITYFREE_URL
 
 ## Launch date
 
-INFINITYFREE_DATE
+2026-12-06 (account created and files uploaded the same day)
 
 ## Screenshots
 
@@ -32,7 +32,10 @@ INFINITYFREE_DATE
 | `docs/evidence/t06-mobile-375-kk-live.jpg` | Deployed mirror, 375 × 812, Kazakh, no horizontal scroll |
 | `docs/evidence/t07-mobile-menu-open-kk-live.jpg` | Deployed mirror, 375 px, menu open |
 | `docs/evidence/t15-form-validation-ru-live.jpg` | Deployed mirror, form validation messages in Russian |
-| INFINITYFREE_SHOTS |
+| `docs/evidence/launch-infinityfree-desktop-kk.png` | InfinityFree, desktop 1366 px, Kazakh (Edge headless) |
+| `docs/evidence/launch-infinityfree-desktop-ru.png` | InfinityFree, desktop 1366 px, Russian (Edge headless) |
+| `docs/evidence/launch-infinityfree-desktop-en.png` | InfinityFree, desktop 1366 px, English (Edge headless) |
+| `docs/evidence/launch-infinityfree-mobile-375-ru.jpg` | InfinityFree, 375 × 812, Russian (browser pane) |
 
 ## Upload procedure (InfinityFree)
 
@@ -59,11 +62,27 @@ GitHub Pages mirror (2026-12-06), Claude desktop browser pane:
 | Console errors | none |
 | Unknown URL → our styled 404 page with working links (after the CI path rewrite, Q-01) | PASS |
 
-InfinityFree: INFINITYFREE_CHECKS
+InfinityFree (2026-12-06, Claude desktop browser pane and Microsoft Edge headless):
+
+| Check | Result |
+| --- | --- |
+| Page opens over HTTPS at https://24b031649.page.gd/ | PASS |
+| `http://24b031649.page.gd/` ends on `https://` | PASS (the browser cannot show whether `.htaccess` or the browser's own HTTPS upgrade did it) |
+| Resources: `/css/style.css`, `/js/i18n.js`, `/js/main.js`, `/img/avatar.svg` – all 200, 0 `http://` requests | PASS |
+| kk / ru / en: `<html lang>`, title and headings switch ("Қайда оқимын" / "Где я учусь" / "Where I study") | PASS |
+| 375 × 812: `scrollWidth` 375 = `clientWidth` 375; menu button present; all 8 `data-section` blocks | PASS |
+| Unknown URL `/no-such-page?lang=kk` → HTTP 404 with our styled Kazakh 404 page (`ErrorDocument` from `.htaccess` works) | PASS |
+| Content-Security-Policy from `.htaccess` is applied: a test `fetch()` from the page console was blocked with "violates … connect-src 'none'" | PASS |
+| Cookies: the host sets `__test` (InfinityFree bot protection); the site itself sets none – matches the privacy statement | PASS |
 
 ## Hosting limitations
 
 - GitHub Pages ignores `.htaccess`: the mirror sends no Content-Security-Policy or other
   security headers. Its `404.html` copy gets the `/tsis01-24B031649/` prefix in CI so links and
   assets work in the sub-folder. The graded host is InfinityFree.
-- InfinityFree free plan: INFINITYFREE_LIMITS
+- InfinityFree free plan: non-browser clients (curl, PowerShell) receive a JavaScript challenge page
+  (`/aes.js`) instead of the site, and the `__test` cookie is set by the host; automated checks must
+  use a real browser. The host adds its own `Permissions-Policy` entries, which Chrome reports as
+  console warnings about unknown features (not from our `.htaccess`). New subdomains may take time
+  to resolve everywhere (DNS caching, per the dashboard notice). The online File Manager failed with
+  "FTP login failed" until the hosting control panel had been opened once.

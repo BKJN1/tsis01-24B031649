@@ -29,7 +29,7 @@ and a screen reader".
 I did not accept "all checks passed" from the agents without re-running them. The check
 script ran four times (3 failures in the first run, then all green) and now runs in GitHub
 Actions on every push. I checked the language switching, the 375 px layout, the menu, the
-form messages and the loaded resources myself on the deployed HTTPS copy. The agentic review
+form messages and the loaded resources myself on the deployed HTTPS copy, and after the InfinityFree launch I confirmed HTTPS, the translated 404 page and the active security policy on the real host. The agentic review
 found 13 issues; I confirmed each one before deciding. I accepted eight, corrected three
 (for example, a 300-character message limit would have made the form useless, so I limited
 the encoded mail link instead) and rejected two with reasons. I also compared the Kazakh and

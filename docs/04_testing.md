@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All executed tests with expected and actual results are in `docs/tests.csv` (24 tests,
+All executed tests with expected and actual results are in `docs/tests.csv` (28 tests,
 every AC-01…AC-15 covered at least once). This document explains how they were run and what
 was found.
 
@@ -12,7 +12,7 @@ was found.
 | AC-02 | US-01 → FR-03 | T-02, T-03 | PASS |
 | AC-03 | US-02 → FR-04 | T-04 | PASS |
 | AC-04 | US-02 → FR-04 | T-05 | PASS |
-| AC-05 | US-03 → FR-02, NFR-01 | T-06 | PASS |
+| AC-05 | US-03 → FR-02, NFR-01 | T-06, T-26 | PASS |
 | AC-06 | US-03 → FR-02, FR-12 | T-07 | PASS (after fix R-03) |
 | AC-07 | US-04 → FR-01 | T-08 | PASS |
 | AC-08 | US-04 → FR-05 | T-09 | PASS |
@@ -23,11 +23,12 @@ was found.
 | AC-13 | US-07 → FR-11 | T-14 | PASS (after fix D-05) |
 | AC-14 | US-08 → FR-02, NFR-03, NFR-08 | T-16 | PASS (after fixes D-01, D-02) |
 | AC-15 | US-07 → FR-10 | T-15, T-23 | PASS (after fixes R-10, Q-02) |
-| — | NFR-05 security | T-17, T-20 | PASS |
-| — | error handling | T-18, T-19 | PASS |
+| — | NFR-05 security | T-17, T-20, T-28 | PASS |
+| — | error handling | T-18, T-19, T-27 | PASS |
 | — | NFR-08 compatibility | T-21 | PASS (Chromium-based browsers only) |
 | — | NFR-03 accessibility | T-22 | PASS (after fixes R-03, R-04, R-08) |
 | — | visual quality | T-24 | PASS (after fixes Q-04 … Q-07) |
+| — | deployed InfinityFree site | T-25 – T-28 | PASS |
 
 ## Automated checks
 

@@ -1,4 +1,4 @@
-URL: INFINITYFREE_URL
+URL: https://24b031649.page.gd/
 Commit: v1.0
 Test credentials: not required (the site has no login)
 Known limitations:

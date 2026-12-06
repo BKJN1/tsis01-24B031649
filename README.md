@@ -13,7 +13,7 @@ and English.
 
 ## Links
 
-- Website: see `submission.json` → `site_url` (InfinityFree, HTTPS)
+- Website: https://24b031649.page.gd/ (InfinityFree, HTTPS)
 - Repository: https://github.com/BKJN1/tsis01-24B031649
 - Vibe-coding tool: Claude Code (Anthropic) – desktop app, agent sessions; the AI exchanges
   are in `ai/`.

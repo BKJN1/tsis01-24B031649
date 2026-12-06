@@ -48,6 +48,8 @@ reviews referenced in `ai/`). Commit hashes show the state at each gate.
 
 ## 05 Launch
 
-- When: 2026-12-06, after deployment to InfinityFree.
+- When: 2026-12-06, after deployment to InfinityFree (https://24b031649.page.gd/).
 - Presented: public HTTPS URL, checks on the hosted site, release tag `v1.0`, reflection.
-- Feedback and changes: recorded in `docs/06_deployment.md`.
+- Feedback: the File Manager could not log in until the control panel was opened once; the host
+  sets a `__test` cookie (privacy text already covers it) and adds its own Permissions-Policy.
+- Changed: hosting limitations recorded in `docs/06_deployment.md`; no code change was needed.
