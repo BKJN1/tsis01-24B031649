@@ -120,6 +120,13 @@ def build_report(sub: dict) -> None:
             diag.append(f"<h3>{p.name}</h3><pre><code>{html.escape(p.read_text(encoding='utf-8'))}</code></pre>")
     diag.append("</div>")
     parts += diag
+    # screenshots used as test and launch evidence
+    shots = ["<div class='chapter'><h1>Appendix – screenshots</h1>"]
+    for p in sorted((DOCS / "evidence").iterdir()):
+        if p.suffix.lower() in {".png", ".jpg", ".jpeg"}:
+            shots.append(f"<h3>{p.name}</h3><img src='{p.as_uri()}' style='max-height:230mm'>")
+    shots.append("</div>")
+    parts += shots
     to_pdf(page("TSIS #01 Report", "".join(parts)), OUT / "01_Report.pdf")
 
 
